@@ -220,9 +220,14 @@ export const PortfolioView: React.FC = () => {
                   <p className="eyebrow">
                     {project.categoryLabel[language]}
                   </p>
-                  {project.pdfUrl && (
-                    <span className="text-[10px] font-mono text-primary font-semibold">PDF MANUAL</span>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {project.pdfUrl && (
+                      <span className="text-[10px] font-mono text-primary font-semibold">PDF MANUAL</span>
+                    )}
+                    {project.externalUrl && project.externalUrl.includes('behance.net') && (
+                      <span className="text-[10px] font-mono text-primary font-semibold">BEHANCE</span>
+                    )}
+                  </div>
                 </div>
 
                 <h3 className="mt-1 text-xl font-bold font-display text-foreground group-hover:text-primary transition-colors leading-snug">

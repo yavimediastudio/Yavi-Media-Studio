@@ -1,7 +1,73 @@
 import { PortfolioItem } from '../types';
 
 export const PORTFOLIO_DATA: PortfolioItem[] = [
-  // 1. Grupo TRG — Logo e identidad de marca (Proyecto Externo de Cliente)
+  // 1. CHOCOLATE WHISKY BAR | Ilustración de fachada (Proyecto Oficial Javier Escobar)
+  {
+    id: 'chocolate-whisky-bar-fachada',
+    title: 'CHOCOLATE WHISKY BAR | Ilustración de fachada',
+    client: 'Chocolate Whisky Bar',
+    category: 'illustration',
+    categoryLabel: {
+      es: 'Ilustración digital & Fachada',
+      en: 'Digital Illustration & Facade',
+    },
+    description: {
+      es: 'Una fachada, una historia y todo un universo ilustrado. 🍫 1920 Chocolate Shop es un proyecto de ilustración digital integral desarrollado para Chocolate Whisky Bar. Desde los frascos y chocolates hasta las molduras arquitectónicas, cada elemento fue ilustrado y diseñado para transformar una fachada comercial en una experiencia visual inspirada en las antiguas chocolaterías de los años veinte. Un proyecto donde la ilustración sale de la pantalla y cobra vida en el espacio real.',
+      en: 'A facade, a story, and a whole illustrated universe. 🍫 1920 Chocolate Shop is a comprehensive digital illustration project crafted for Chocolate Whisky Bar. From glass jars and chocolates to architectural moldings, each element was illustrated and designed to turn a commercial storefront into a visual experience inspired by 1920s European chocolate shops. A project where digital art steps off the screen and comes to life in physical space.',
+    },
+    studioRole: {
+      es: 'Concepto visual, ilustración digital integral, diseño y modelado de fachada, adaptación técnica para aplicación física y ambientación comercial.',
+      en: 'Visual concept, end-to-end digital illustration, facade architectural design, physical adaptation specifications, and commercial spatial atmosphere.',
+    },
+    servicesDone: {
+      es: [
+        'Concepto visual y dirección de arte inspirada en los años 1920',
+        'Ilustración digital integral: molduras, frascos, cristalería, lámparas y chocolates',
+        'Diseño arquitectónico de fachada y rotulación 1920 Chocolate Shop',
+        'Adaptación técnica para producción física e instalación en carpintería real',
+        'Ambientación comercial para la entrada speakeasy del bar',
+      ],
+      en: [
+        'Visual concept and art direction inspired by 1920s European heritage',
+        'Comprehensive digital illustration: moldings, jars, glassware, pendant lights and confections',
+        'Architectural storefront design and 1920 Chocolate Shop gilded signage',
+        'Technical production specifications for on-site physical carpentry installation',
+        'Commercial speakeasy entrance design and atmosphere',
+      ],
+    },
+    image: '/assets/portfolio/chocolate-whisky-bar-cover.png',
+    gallery: [
+      {
+        type: 'image',
+        src: '/assets/portfolio/chocolate-whisky-bar-full.png',
+        alt_es: 'Lámina de presentación completa del proyecto: Concepto, Detalles de ilustración, Aplicación real y Proceso',
+        alt_en: 'Full presentation sheet: Concept, Illustration details, Real physical application, and Process',
+      },
+    ],
+    year: '2025',
+    tools: ['Ilustración digital', 'Photoshop', 'Illustrator', 'Dirección de arte'],
+    deliverables: {
+      es: [
+        'Ilustración digital integral en alta resolución para gran formato',
+        'Planos de ensamble y adaptación para aplicación en fachada física',
+        'Lámina de presentación conceptual con desglose de detalles y proceso',
+        'Registro fotográfico de la aplicación real en el local comercial',
+      ],
+      en: [
+        'High-definition master digital illustration for large-format production',
+        'Assembly layouts and specifications for physical facade execution',
+        'Comprehensive concept sheet detailing craftsmanship, assets, and step-by-step process',
+        'Photographic documentation of the physical on-site installation',
+      ],
+    },
+    highlightMetric: {
+      es: 'La ilustración sale de la pantalla y cobra vida en el espacio real',
+      en: 'Digital illustration steps off the screen and comes to life in physical space',
+    },
+    externalUrl: 'https://www.behance.net/gallery/258093715/CHOCOLATE-WHISKY-BAR-Ilustracion-de-fachada',
+  },
+
+  // 2. Grupo TRG — Logo e identidad de marca (Proyecto Externo de Cliente)
   {
     id: 'grupo-trg-identidad',
     title: 'Grupo TRG — Logo e identidad de marca',

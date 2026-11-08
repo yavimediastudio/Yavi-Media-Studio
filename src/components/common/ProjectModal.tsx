@@ -186,6 +186,24 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
             )}
 
+            {project.externalUrl && (
+              <div className="pt-3 border-t border-white/10">
+                <a
+                  href={project.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-white/20 bg-white/5 text-white text-xs font-medium hover:bg-white/10 hover:border-primary/50 transition-colors"
+                >
+                  <span>
+                    {project.externalUrl.includes('behance.net')
+                      ? (language === 'es' ? 'Ver proyecto en Behance' : 'View on Behance')
+                      : (language === 'es' ? 'Ver proyecto completo' : 'View full project')}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+
             <button
               onClick={() => {
                 onQuoteSimilar(project.title);
