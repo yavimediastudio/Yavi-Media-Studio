@@ -1,7 +1,71 @@
 import { PortfolioItem } from '../types';
 
 export const PORTFOLIO_DATA: PortfolioItem[] = [
-  // 1. CHOCOLATE WHISKY BAR | Ilustración de fachada (Proyecto Oficial Javier Escobar)
+  // 1. Chonchi Crunchy — Campaña Día del Padre 2025 (Buffalo Grill)
+  {
+    id: 'chonchi-crunchy-buffalo-grill',
+    title: 'Chonchi Crunchy — Campaña Día del Padre 2025',
+    client: 'Buffalo Grill',
+    category: 'graphic_design',
+    categoryLabel: {
+      es: 'Branding · Ilustración · Empaque',
+      en: 'Branding · Illustration · Packaging',
+    },
+    description: {
+      es: 'De una idea a una experiencia de marca: Chonchi Crunchy. Para el Día del Padre 2025, desarrollé para Buffalo Grill una campaña especial alrededor de Chonchi Crunchy, una propuesta que me permitió integrar diferentes áreas del diseño en un mismo proyecto. Desde la creación del identificador visual y la ilustración del producto, hasta el desarrollo del look and feel, el diseño del packaging y las piezas para redes sociales y pauta digital. Uno de los retos más interesantes fue trasladar la personalidad del producto a una identidad visual que funcionara tanto en el empaque físico como en los diferentes formatos digitales. Un proyecto que demuestra cómo el diseño puede conectar identidad, producto y comunicación en una misma experiencia.',
+      en: 'From an idea to a brand experience: Chonchi Crunchy. For Father\'s Day 2025, I developed a special campaign for Buffalo Grill centered around Chonchi Crunchy, bringing multiple design disciplines together into a single project. From creating the visual identifier and product illustration to developing the campaign look and feel, custom packaging design, and social media and paid digital ad assets. One of the key challenges was translating the product\'s bold personality into a visual identity that works seamlessly across both physical packaging and digital formats—connecting identity, product, and communication into one cohesive experience.',
+    },
+    studioRole: {
+      es: 'Dirección de arte, creación de identificador visual, ilustración de producto, diseño de empaque y campaña publicitaria digital.',
+      en: 'Art direction, visual identity design, product illustration, custom packaging design, and digital advertising campaign.',
+    },
+    servicesDone: {
+      es: [
+        'Identificador visual Chonchi Crunchy',
+        'Look and feel integral de la campaña Día del Padre 2025',
+        'Ilustración detallada del producto',
+        'Diseño de empaque personalizado para Buffalo Grill',
+        'Piezas gráficas para redes sociales',
+        'Historias y formatos adaptados para pauta digital',
+      ],
+      en: [
+        'Chonchi Crunchy visual identifier & logotype',
+        'Father\'s Day 2025 campaign look and feel',
+        'Detailed product illustration',
+        'Custom packaging design for Buffalo Grill',
+        'Social media graphic assets',
+        'Stories and paid digital advertising formats',
+      ],
+    },
+    image: '/assets/aistudio/Campa_a_Chonchi_Crunchy__Branding_y_Sabor_9b50214a.png',
+    year: '2025',
+    tools: ['Illustrator', 'Photoshop', 'Dirección de arte', 'Packaging', 'Branding'],
+    deliverables: {
+      es: [
+        'Identificador visual Chonchi Crunchy',
+        'Look and feel de campaña',
+        'Ilustración del producto',
+        'Diseño de empaque personalizado',
+        'Piezas gráficas para redes sociales',
+        'Historias y formatos para pauta digital',
+      ],
+      en: [
+        'Chonchi Crunchy visual identifier',
+        'Campaign look and feel',
+        'Product illustration',
+        'Custom packaging design',
+        'Social media graphic pieces',
+        'Stories and digital ad formats',
+      ],
+    },
+    highlightMetric: {
+      es: 'Campaña integral Día del Padre 2025: identidad, empaque y pauta digital',
+      en: 'Integrated Father\'s Day 2025 campaign: identity, packaging & paid social',
+    },
+    externalUrl: 'https://javierescobar.lovable.app/es/portafolio',
+  },
+
+  // 2. CHOCOLATE WHISKY BAR | Ilustración de fachada (Proyecto Oficial Javier Escobar)
   {
     id: 'chocolate-whisky-bar-fachada',
     title: 'CHOCOLATE WHISKY BAR | Ilustración de fachada',
