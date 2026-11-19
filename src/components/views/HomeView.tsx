@@ -5,6 +5,7 @@ import { SERVICES_DATA } from '../../data/servicesData';
 import { PORTFOLIO_DATA } from '../../data/portfolioData';
 import { STUDIO_CONTACT_INFO } from '../../data/faqData';
 import { ProjectModal } from '../common/ProjectModal';
+import { BrochureSection } from '../common/BrochureSection';
 import { PortfolioItem } from '../../types';
 import {
   ArrowRight,
@@ -487,6 +488,9 @@ export const HomeView: React.FC = () => {
 
         </div>
       </section>
+
+      {/* 4B. DESCARGAR BROCHURE DE SERVICIOS */}
+      <BrochureSection variant="section" />
 
       {/* 5. WORKFLOW & PROCESS OVERVIEW */}
       <section className="py-20 lg:py-24 border-b border-white/[0.08] bg-[#0A0A0A]/50 relative">

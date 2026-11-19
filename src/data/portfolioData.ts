@@ -1,7 +1,63 @@
 import { PortfolioItem } from '../types';
 
 export const PORTFOLIO_DATA: PortfolioItem[] = [
-  // 1. Chonchi Crunchy — Campaña Día del Padre 2025 (Buffalo Grill)
+  // 1. ENTRE BARRILES — Maridaje Jack Daniel's & Certified Angus Beef
+  {
+    id: 'entre-barriles-maridaje',
+    title: 'ENTRE BARRILES — Maridaje Jack Daniel\'s & Certified Angus Beef',
+    client: 'Buffalo Grill · Atlantic · Jack Daniel\'s',
+    category: 'visual_identity',
+    categoryLabel: {
+      es: 'Identidad visual · Campaña',
+      en: 'Visual Identity · Campaign',
+    },
+    description: {
+      es: 'Maridaje de las mejores expresiones Jack Daniel\'s: una experiencia gastronómica de cinco tiempos donde la grandeza de la carne Certified Angus Beef se encuentra con el carácter inconfundible de Jack Daniel\'s. El proyecto integra el desarrollo del identificador principal y sus variaciones, sistema tipográfico, paleta cromática, elementos gráficos y el look & feel completo para campaña digital y aplicaciones en mesa.',
+      en: 'Pairing of the finest Jack Daniel\'s expressions: a five-course culinary experience where the excellence of Certified Angus Beef meets the unmistakable character of Jack Daniel\'s. The project encompasses the primary visual identifier and lockup variations, typographic system, color palette, custom graphic elements, and the full campaign look & feel across digital and on-table collateral.',
+    },
+    studioRole: {
+      es: 'Identidad visual de evento, dirección de arte, sistema gráfico de campaña y diseño de aplicaciones digitales e impresas.',
+      en: 'Event visual identity, art direction, campaign graphic system, and digital & print collateral design.',
+    },
+    servicesDone: {
+      es: [
+        'Diseño del identificador principal ENTRE BARRILES y variaciones de marca',
+        'Definición de paleta cromática, tipografía (Oswald / Montserrat) e iconografía',
+        'Piezas digitales de campaña: anuncio de menú 5 tiempos e invitado especial',
+        'Aplicaciones físicas de mesa: hablador (table tent), portavasos y fajilla para cubiertos',
+      ],
+      en: [
+        'Primary ENTRE BARRILES logotype and brand mark variations',
+        'Color palette, typography system (Oswald / Montserrat), and custom iconography',
+        'Digital campaign pieces: 5-course menu promo and special guest spotlight',
+        'On-table print collateral: table tent, branded coaster, and cutlery wrap',
+      ],
+    },
+    image: '/assets/aistudio/Tablero_de_campa_a_Entre_Barriles_d1d73939.png',
+    year: '2025',
+    tools: ['Illustrator', 'Photoshop', 'Branding', 'Dirección de arte'],
+    deliverables: {
+      es: [
+        'Tablero de identidad y variaciones del identificador',
+        'Guía de paleta de color, tipografía y elementos gráficos',
+        'Piezas promocionales para redes sociales',
+        'Artes de mesa: table tent, portavasos y porta-cubiertos',
+      ],
+      en: [
+        'Brand identity board and logo variations',
+        'Color palette, typography, and graphic elements guide',
+        'Promotional social media artwork',
+        'Tabletop print collateral: table tent, coaster, and cutlery band',
+      ],
+    },
+    highlightMetric: {
+      es: 'Experiencia gastronómica de 5 tiempos con Atlantic, Buffalo Grill y Jack Daniel\'s',
+      en: 'Five-course pairing experience with Atlantic, Buffalo Grill & Jack Daniel\'s',
+    },
+    externalUrl: 'https://javierescobar.lovable.app/es/portafolio',
+  },
+
+  // 2. Chonchi Crunchy — Campaña Día del Padre 2025 (Buffalo Grill)
   {
     id: 'chonchi-crunchy-buffalo-grill',
     title: 'Chonchi Crunchy — Campaña Día del Padre 2025',

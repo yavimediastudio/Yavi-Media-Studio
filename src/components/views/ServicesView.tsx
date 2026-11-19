@@ -3,6 +3,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { updateDocumentHead } from '../../utils/seo';
 import { SERVICES_DATA } from '../../data/servicesData';
 import { QuoteCalculator } from '../tools/QuoteCalculator';
+import { BrochureSection } from '../common/BrochureSection';
 import { Check, X, ArrowUpRight, AlertCircle, Info } from 'lucide-react';
 
 export const ServicesView: React.FC = () => {
@@ -55,6 +56,9 @@ export const ServicesView: React.FC = () => {
             <span>{t('services.note.currency')}</span>
           </div>
         </div>
+
+        {/* Official Services Brochure Download */}
+        <BrochureSection variant="compact" />
 
         {/* Interactive Live Budget Calculator */}
         <div className="mb-16">

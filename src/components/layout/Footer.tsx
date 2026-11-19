@@ -3,7 +3,8 @@ import { useLanguage } from '../../context/LanguageContext';
 import { StudioLogo } from '../common/StudioLogo';
 import { PageId } from '../../types';
 import { STUDIO_CONTACT_INFO } from '../../data/faqData';
-import { Mail, MapPin, Clock, ArrowUpRight, MessageSquare } from 'lucide-react';
+import { BROCHURE_PDF_URL, BROCHURE_DOWNLOAD_FILENAME } from '../common/BrochureSection';
+import { Mail, MapPin, Clock, ArrowUpRight, MessageSquare, Download } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const { language, setCurrentPage, t } = useLanguage();
@@ -93,6 +94,18 @@ export const Footer: React.FC = () => {
                 <button onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer">
                   {t('nav.contact')}
                 </button>
+              </li>
+              <li className="pt-1">
+                <a
+                  href={BROCHURE_PDF_URL}
+                  download={BROCHURE_DOWNLOAD_FILENAME}
+                  className="inline-flex items-center gap-1.5 text-[#7F77DD] hover:text-[#9F97F0] font-medium transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {language === 'es' ? 'Brochure de servicios (PDF)' : 'Services Brochure (PDF)'}
+                  </span>
+                </a>
               </li>
             </ul>
           </div>
