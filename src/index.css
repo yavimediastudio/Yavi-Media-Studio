@@ -5,21 +5,33 @@
     --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-display: 'Syne', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-    --background: #0F0F0F;
+    --background: #050507;
     --foreground: #F5F5F3;
-    --card: #181818;
+    --card: #0C0C11;
     --card-foreground: #F5F5F3;
-    --primary: #7F77DD;
-    --primary-foreground: #0F0F0F;
-    --secondary: #1E1E1E;
+    --primary: #8B5CF6;
+    --primary-foreground: #050507;
+    --secondary: #12121A;
     --secondary-foreground: #F5F5F3;
-    --muted: #1E1E1E;
-    --muted-foreground: #A1A1AA;
-    --border: rgba(245, 245, 243, 0.12);
-    --input: rgba(245, 245, 243, 0.18);
-    --ring: #7F77DD;
+    --muted: #14141D;
+    --muted-foreground: #9A9AA6;
+    --border: rgba(245, 245, 243, 0.09);
+    --input: rgba(245, 245, 243, 0.16);
+    --ring: #00D2FF;
     --paper: #F5F5F3;
-    --paper-foreground: #0F0F0F;
+    --paper-foreground: #050507;
+
+    /* Yavi Logo Chromatic Spectrum */
+    --yavi-cyan: #00D2FF;
+    --yavi-amber: #FFB800;
+    --yavi-coral: #FF3D68;
+    --yavi-violet: #8B5CF6;
+    --yavi-spectrum: linear-gradient(90deg, #00D2FF 0%, #FFB800 35%, #FF3D68 70%, #8B5CF6 100%);
+  }
+
+  html {
+    background-color: #050507;
+    color-scheme: dark;
   }
 
   body {
@@ -32,14 +44,13 @@
     letter-spacing: -0.01em;
   }
 
-  /* Exact heading rule from yavi-creative-studio.lovable.app */
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 }
 
-/* Lovable Studio Display Font (Syne) & Sans (Manrope) */
 .font-display {
   font-family: var(--font-display);
 }
@@ -48,56 +59,146 @@
   font-family: var(--font-sans);
 }
 
-/* Container site matching Lovable */
 .container-site {
   width: 100%;
-  max-width: 80rem;
+  max-width: 82rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-site {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
 }
 
 @media (min-width: 1024px) {
   .container-site {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
-/* Eyebrow badge from Lovable */
+/* Yavi Chromatic Spectrum Utilities */
+.yavi-spectrum-line {
+  background: var(--yavi-spectrum);
+}
+
+.yavi-spectrum-text {
+  background: linear-gradient(95deg, #FFFFFF 0%, #00D2FF 36%, #FFB800 68%, #FF3D68 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.yavi-spectrum-border {
+  position: relative;
+}
+
+.yavi-spectrum-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(0, 210, 255, 0.45), rgba(255, 184, 0, 0.25), rgba(255, 61, 104, 0.4), rgba(139, 92, 246, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Unboxed Editorial Eyebrow */
 .eyebrow {
-  font-family: 'Syne', sans-serif;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   line-height: 1rem;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: #7F77DD;
+  letter-spacing: 0.24em;
+  color: rgba(245, 245, 243, 0.58);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
+  gap: 0.65rem;
 }
 
-/* Button styles from Lovable */
+/* Architectural hairline grid (restrained opacity) */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(245, 245, 243, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 243, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Cursor-reactive Spotlight Surface (zero heavy blur, compositor-friendly) */
+.spotlight-surface {
+  position: relative;
+  background-color: #0C0C11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 210, 255, 0.09),
+    rgba(255, 61, 104, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.spotlight-surface:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.spotlight-surface:hover::after {
+  opacity: 1;
+}
+
+/* Legacy studio-card harmonized with obsidian surface */
+.studio-card {
+  background-color: #0C0C11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-card:hover {
+  border-color: rgba(0, 210, 255, 0.32);
+  transform: translateY(-2px);
+}
+
+/* Editorial Action Buttons */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background-color: #7F77DD;
-  color: #0F0F0F;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: #F5F5F3;
+  color: #050507;
+  padding: 0.85rem 1.75rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .btn-primary:hover {
-  opacity: 0.92;
+  background-color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(127, 119, 221, 0.3);
 }
 
 .btn-ghost {
@@ -106,34 +207,30 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1px solid rgba(245, 245, 243, 0.12);
-  background-color: transparent;
+  border: 1px solid rgba(245, 245, 243, 0.16);
+  background-color: rgba(255, 255, 255, 0.03);
   color: #F5F5F3;
-  padding: 0.75rem 1.5rem;
+  padding: 0.85rem 1.75rem;
   font-weight: 600;
-  font-size: 0.875rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .btn-ghost:hover {
-  background-color: #181818;
-  border-color: rgba(245, 245, 243, 0.25);
-  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(245, 245, 243, 0.38);
+  transform: translateY(-1px);
 }
 
-/* Grid lines background with 20% visibility */
-.grid-lines {
-  background-image: linear-gradient(to right, rgba(245, 245, 243, 0.20) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(245, 245, 243, 0.20) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Rise animation from Lovable */
+/* Rise entrance */
 @keyframes rise {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   100% {
     opacity: 1;
@@ -145,75 +242,63 @@
   animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Studio card */
-.studio-card {
-  background-color: #121318;
-  border: 1px solid rgba(245, 245, 243, 0.08);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.studio-card:hover {
-  border-color: rgba(127, 119, 221, 0.35);
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7);
-}
-
-/* Creane FX Glass & Border utilities */
-.creane-glass {
-  background: rgba(18, 19, 24, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.creane-border {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.creane-glow-primary {
-  box-shadow: 0 0 35px -5px rgba(127, 119, 221, 0.25);
-}
-
-.creane-glow-cyan {
-  box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.2);
-}
-
-/* Continuous Marquee Animation */
+/* Kinetic Typography Marquee */
 @keyframes marquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  animation: marquee 34s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Custom subtle scrollbar */
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .animate-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #08090C;
+  background: #050507;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 245, 243, 0.14);
+  background: rgba(245, 245, 243, 0.15);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(127, 119, 221, 0.5);
+  background: rgba(0, 210, 255, 0.45);
 }
-

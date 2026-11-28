@@ -1,7 +1,112 @@
 import { PortfolioItem } from '../types';
 
 export const PORTFOLIO_DATA: PortfolioItem[] = [
-  // 1. ENTRE BARRILES — Maridaje Jack Daniel's & Certified Angus Beef
+  // 1. Buffalo Grill — Menú Digital Abril 2025 (Barranquilla)
+  {
+    id: 'buffalo-grill-menu-digital-2025',
+    title: 'Buffalo Grill — Menú Digital Abril 2025 (Barranquilla)',
+    client: 'Buffalo Grill',
+    category: 'graphic_design',
+    categoryLabel: {
+      es: 'Diseño editorial & Menú digital',
+      en: 'Editorial Design & Digital Menu',
+    },
+    description: {
+      es: 'Diseño editorial y diagramación completa del Menú Digital 2025 para Buffalo Grill en Barranquilla. Un recorrido visual de 8 páginas que estructura toda la oferta gastronómica del restaurante —desde la portada de marca y Margaritería hasta The Burgers, Brasas, Oh My Ribs!, House Specials, Típicos, Kids, Postres y coctelería— equilibrando fotografía gastronómica de alto apetito, jerarquía clara de precios y el carácter cálido de la marca.',
+      en: 'End-to-end editorial design and layout for the 2025 Digital Menu of Buffalo Grill in Barranquilla. An 8-page visual experience organizing the restaurant’s complete culinary offering—from brand cover and Margaritería to The Burgers, Brasas, Oh My Ribs!, House Specials, Colombian Classics, Kids, Desserts, and cocktails—balancing appetizing food photography, clear price hierarchy, and warm brand character.',
+    },
+    studioRole: {
+      es: 'Diseño editorial gastronómico, dirección de arte, arquitectura de información de carta, tratamiento fotográfico y exportación optimizada para lectura digital y QR.',
+      en: 'Culinary editorial design, art direction, menu information architecture, food photography retouching, and digital/QR-optimized layout production.',
+    },
+    servicesDone: {
+      es: [
+        'Diseño de portada tipográfica de marca y sistema de retículas de 8 páginas',
+        'Arquitectura de categorías y jerarquía visual de platos, combos y precios',
+        'Integración y retoque de fotografía gastronómica y de coctelería',
+        'Creación de distintivos visuales por sección (Margaritería, Kids Favorites, 2x1, platos recomendados)',
+        'Optimización de archivo PDF ligero y legible para consulta desde dispositivos móviles',
+      ],
+      en: [
+        'Typographic brand cover and 8-page editorial grid system',
+        'Category architecture and clear visual hierarchy for dishes, sizes, and pricing',
+        'Food and cocktail photography integration and color retouching',
+        'Custom section badges and callouts (Margaritería, Kids Favorites, promos, house favorites)',
+        'Lightweight, mobile-legible PDF mastering for QR and digital consultation',
+      ],
+    },
+    image: '/assets/portfolio/buffalo-menu-2025/cover.jpg',
+    pdfUrl: '/assets/aistudio/MEN__DIGITAL_ABRIL_2025_BARRANQUILLA_6eae9287.pdf',
+    pdfLabel: {
+      es: 'Descargar Menú en PDF',
+      en: 'Download Menu PDF',
+    },
+    pdfFilename: 'Menu_Digital_Buffalo_Grill_Abril_2025_Barranquilla.pdf',
+    documentPages: [
+      {
+        number: 1,
+        src: '/assets/portfolio/buffalo-menu-2025/page-01.jpg',
+        label: { es: 'Portada de marca', en: 'Brand Cover' },
+      },
+      {
+        number: 2,
+        src: '/assets/portfolio/buffalo-menu-2025/page-02.jpg',
+        label: { es: 'Margaritería', en: 'Margaritería' },
+      },
+      {
+        number: 3,
+        src: '/assets/portfolio/buffalo-menu-2025/page-03.jpg',
+        label: { es: 'The Burgers & Sandwiches', en: 'The Burgers & Sandwiches' },
+      },
+      {
+        number: 4,
+        src: '/assets/portfolio/buffalo-menu-2025/page-04.jpg',
+        label: { es: 'Entradas, Salads, Brasas & Lunch', en: 'Starters, Salads, Grill & Lunch' },
+      },
+      {
+        number: 5,
+        src: '/assets/portfolio/buffalo-menu-2025/page-05.jpg',
+        label: { es: 'Oh My Ribs!, House Specials & Bandejas', en: 'Oh My Ribs!, House Specials & Platters' },
+      },
+      {
+        number: 6,
+        src: '/assets/portfolio/buffalo-menu-2025/page-06.jpg',
+        label: { es: 'Típicos, Pastas, Kids & Postres', en: 'Classics, Pastas, Kids & Desserts' },
+      },
+      {
+        number: 7,
+        src: '/assets/portfolio/buffalo-menu-2025/page-07.jpg',
+        label: { es: 'Cervezas, Tragos, Vinos & Sodas', en: 'Beers, Spirits, Wines & Sodas' },
+      },
+      {
+        number: 8,
+        src: '/assets/portfolio/buffalo-menu-2025/page-08.jpg',
+        label: { es: 'Cocteles, Jugos, Bebidas & Cafés', en: 'Cocktails, Juices, Drinks & Coffee' },
+      },
+    ],
+    year: '2025',
+    tools: ['Illustrator', 'Photoshop', 'InDesign', 'Diseño editorial'],
+    deliverables: {
+      es: [
+        'Menú digital interactivo en PDF de 8 páginas (Barranquilla)',
+        'Portada y sistema modular de secciones gastronómicas',
+        'Retoque de producto y adaptación tipográfica para móviles',
+        'Artes listos para actualización de temporada y QR en mesa',
+      ],
+      en: [
+        '8-page interactive digital menu PDF (Barranquilla)',
+        'Cover artwork and modular culinary section system',
+        'Product photography retouching and mobile typography tuning',
+        'Production masters ready for seasonal updates and table QR access',
+      ],
+    },
+    highlightMetric: {
+      es: 'Carta digital completa de 8 páginas para sede Barranquilla',
+      en: 'Complete 8-page digital menu for Barranquilla location',
+    },
+  },
+
+  // 2. ENTRE BARRILES — Maridaje Jack Daniel's & Certified Angus Beef
   {
     id: 'entre-barriles-maridaje',
     title: 'ENTRE BARRILES — Maridaje Jack Daniel\'s & Certified Angus Beef',

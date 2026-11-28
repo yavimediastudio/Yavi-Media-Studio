@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import { updateDocumentHead } from '../../utils/seo';
 import { SERVICES_DATA } from '../../data/servicesData';
@@ -6,28 +7,65 @@ import { PORTFOLIO_DATA } from '../../data/portfolioData';
 import { STUDIO_CONTACT_INFO } from '../../data/faqData';
 import { ProjectModal } from '../common/ProjectModal';
 import { BrochureSection } from '../common/BrochureSection';
+import { SpotlightCard } from '../common/SpotlightCard';
+import { YaviLogo3DScene, LogoMaterialMode } from '../three/YaviLogo3DScene';
 import { PortfolioItem } from '../../types';
 import {
   ArrowRight,
   ArrowUpRight,
-  Sparkles,
   Check,
-  Layers,
-  Palette,
-  Layout,
-  Video,
-  Share2,
   ShieldCheck,
   Clock,
   Compass,
   MessageCircle,
-  Zap,
-  CheckCircle2,
-  FileCheck,
   Award,
+  MousePointer2,
+  Sparkles,
+  Flame,
+  Gem,
+  TreePine,
+  Crown,
+  Zap,
 } from 'lucide-react';
 
-import heroWorkspaceImg from '../../assets/images/hero_creative_workspace_1793512043090.jpg';
+const SPECTRUM_ACCENTS = ['#00D2FF', '#FFB800', '#FF3D68', '#8B5CF6'];
+
+const MATERIAL_OPTIONS: {
+  id: LogoMaterialMode;
+  label: { es: string; en: string };
+  swatch: string;
+}[] = [
+  {
+    id: 'chrome',
+    label: { es: 'Metalizado', en: 'Metallic' },
+    swatch: 'linear-gradient(135deg, #00D2FF 0%, #FFE41E 45%, #FF3D68 78%, #E5E7EB 100%)',
+  },
+  {
+    id: 'crystal',
+    label: { es: 'Cristal', en: 'Crystal' },
+    swatch: 'linear-gradient(135deg, #E0F7FF 0%, #7DD3FC 48%, #E879F9 100%)',
+  },
+  {
+    id: 'fire',
+    label: { es: 'Lava / Fuego', en: 'Molten Lava' },
+    swatch: 'linear-gradient(135deg, #FFF3B0 0%, #FF6B00 45%, #1A0A08 100%)',
+  },
+  {
+    id: 'wood',
+    label: { es: 'Madera Nogal', en: 'Walnut Wood' },
+    swatch: 'linear-gradient(135deg, #A97142 0%, #6B3E21 52%, #2F190D 100%)',
+  },
+  {
+    id: 'gold',
+    label: { es: 'Oro 24K', en: '24K Gold' },
+    swatch: 'linear-gradient(135deg, #FFF3B0 0%, #FFCB47 52%, #9A6B11 100%)',
+  },
+  {
+    id: 'neon',
+    label: { es: 'Carbono Neón', en: 'Forged Neon' },
+    swatch: 'linear-gradient(135deg, #00D2FF 0%, #1F2028 52%, #FF3D68 100%)',
+  },
+];
 
 export const HomeView: React.FC = () => {
   const { language, setCurrentPage, t } = useLanguage();
@@ -37,9 +75,25 @@ export const HomeView: React.FC = () => {
   }, [language, t]);
 
   const [activeModalProject, setActiveModalProject] = useState<PortfolioItem | null>(null);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [logoMaterial, setLogoMaterial] = useState<LogoMaterialMode>('chrome');
 
-  // Featured services subset
+  const getMaterialIcon = (id: LogoMaterialMode) => {
+    switch (id) {
+      case 'chrome':
+        return <Sparkles className="w-3.5 h-3.5 shrink-0" />;
+      case 'crystal':
+        return <Gem className="w-3.5 h-3.5 shrink-0" />;
+      case 'fire':
+        return <Flame className="w-3.5 h-3.5 shrink-0" />;
+      case 'wood':
+        return <TreePine className="w-3.5 h-3.5 shrink-0" />;
+      case 'gold':
+        return <Crown className="w-3.5 h-3.5 shrink-0" />;
+      case 'neon':
+        return <Zap className="w-3.5 h-3.5 shrink-0" />;
+    }
+  };
+
   const featuredServices = SERVICES_DATA.filter(
     (s) =>
       s.id === 'graphic-commercial' ||
@@ -48,23 +102,30 @@ export const HomeView: React.FC = () => {
       s.id === 'web-landing-commercial'
   );
 
-  // Selected works subset (from current curated portfolio)
   const featuredProjects = PORTFOLIO_DATA.slice(0, 6);
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'visual_identity':
-        return <Palette className="w-4 h-4 text-[#7F77DD]" />;
-      case 'web_design':
-        return <Layout className="w-4 h-4 text-[#7F77DD]" />;
-      case 'audiovisual':
-        return <Video className="w-4 h-4 text-[#7F77DD]" />;
-      case 'social_media':
-        return <Share2 className="w-4 h-4 text-[#7F77DD]" />;
-      default:
-        return <Layers className="w-4 h-4 text-[#7F77DD]" />;
-    }
-  };
+  const marqueeItems =
+    language === 'es'
+      ? [
+          'IDENTIDAD VISUAL',
+          'DIRECCIÓN DE ARTE',
+          'DISEÑO EDITORIAL',
+          'DISEÑO WEB',
+          'ILUSTRACIÓN DIGITAL',
+          'AUDIOVISUAL',
+          'REDES SOCIALES',
+          'BRANDING',
+        ]
+      : [
+          'VISUAL IDENTITY',
+          'ART DIRECTION',
+          'EDITORIAL DESIGN',
+          'WEB DESIGN',
+          'DIGITAL ILLUSTRATION',
+          'AUDIOVISUAL',
+          'SOCIAL MEDIA',
+          'BRANDING',
+        ];
 
   const openWhatsApp = (customMsg?: string) => {
     const text = customMsg
@@ -72,185 +133,355 @@ export const HomeView: React.FC = () => {
       : language === 'es'
       ? encodeURIComponent('Hola Javier / Yavi Media Studio, me gustaría cotizar un proyecto.')
       : encodeURIComponent('Hello Javier / Yavi Media Studio, I would like to inquire about a project.');
-    window.open(`https://wa.me/${STUDIO_CONTACT_INFO.whatsappNumber}?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(
+      `https://wa.me/${STUDIO_CONTACT_INFO.whatsappNumber}?text=${text}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
-    <div className="w-full text-[#F5F5F3] bg-[#0F0F0F]">
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-gradient-to-b from-[#141414] via-[#0F0F0F] to-[#0A0A0A]">
-        {/* Subtle grid pattern */}
-        <div className="grid-lines absolute inset-0 pointer-events-none opacity-50" aria-hidden="true" />
-        
-        {/* Atmospheric ambient glow */}
-        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#7F77DD]/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#06B6D4]/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="w-full text-[#F5F5F3] bg-[#050507]">
+      {/* 1. AVANT-GARDE 3D OFFICIAL LOGO HERO STAGE */}
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#050507]">
+        {/* Architectural hairline grid */}
+        <div className="grid-lines absolute inset-0 pointer-events-none opacity-65" aria-hidden="true" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative py-16 md:py-24 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center min-h-[65vh]">
-            
-            {/* Left Column: Title, Value Proposition & Actions */}
-            <div className="lg:col-span-7 animate-rise z-10">
-              
-              {/* Studio Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-[#F5F5F3] mb-6 backdrop-blur-sm">
-                <span className="w-2 h-2 rounded-full bg-[#7F77DD] animate-pulse" />
-                <span className="tracking-wider text-[11px] uppercase">
-                  {t('hero.badge')}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-8 pb-10 lg:pt-10 lg:pb-12">
+          {/* Top Editorial Row: Monumental Headline + Value Prop & CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-4 lg:mb-5"
+          >
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-white/55 mb-3.5">
+                <span className="inline-block w-8 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+                <span className="text-white/90 font-semibold">{t('hero.badge')}</span>
+                <span aria-hidden="true" className="text-white/25">
+                  ·
                 </span>
-                <span className="text-white/30">|</span>
-                <span className="text-white/60 text-[11px]">Barranquilla, COL</span>
+                <span>Barranquilla, COL</span>
               </div>
 
-              {/* Main Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F5F5F3] leading-[1.08] mb-6">
+              <h1
+                className="font-display font-extrabold tracking-[-0.04em] text-[#F5F5F3] leading-[0.98]"
+                style={{ fontSize: 'clamp(2.15rem, 4.3vw, 3.85rem)' }}
+              >
                 {language === 'es' ? (
                   <>
-                    Diseño, estrategia e <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E6E6E6] to-[#7F77DD]">impacto visual</span> para marcas que lideran.
+                    Ideas que toman forma.
+                    <br />
+                    Marcas con <span className="yavi-spectrum-text">impacto visual.</span>
                   </>
                 ) : (
                   <>
-                    Design, strategy and <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E6E6E6] to-[#7F77DD]">visual impact</span> for leading brands.
+                    Ideas taking form.
+                    <br />
+                    Brands with <span className="yavi-spectrum-text">visual impact.</span>
                   </>
                 )}
               </h1>
+            </div>
 
-              {/* Subtitle / Value Proposition */}
-              <p className="text-base sm:text-lg text-white/70 max-w-xl leading-relaxed mb-8">
+            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-4">
+              <p className="text-sm sm:text-[15px] text-white/65 leading-relaxed lg:text-right max-w-md">
                 {language === 'es'
-                  ? 'Ayudamos a marcas y negocios en Barranquilla y Latinoamérica a construir identidades memorables, presencia digital de alto nivel y contenido que convierte.'
-                  : 'We help brands and businesses in Barranquilla and across the Americas build memorable identities, high-level digital presence, and content that converts.'}
+                  ? 'Identidad visual, diseño editorial, web y audiovisual con dirección creativa propia para marcas que lideran.'
+                  : 'Visual identity, editorial design, web platforms, and audiovisual craft built for brands that lead.'}
               </p>
 
-              {/* Primary Call to Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 mb-10">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
+                  type="button"
+                  onClick={() => setCurrentPage('portfolio')}
+                  className="btn-primary py-3 px-5 text-xs group"
+                >
+                  <span>{language === 'es' ? 'Portafolio' : 'Portfolio'}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setCurrentPage('services')}
-                  className="px-6 py-3.5 rounded-lg text-sm font-semibold uppercase tracking-wider bg-[#F5F5F3] text-[#0F0F0F] hover:bg-white transition-all shadow-md hover:shadow-[#7F77DD]/20 inline-flex items-center gap-2 cursor-pointer group"
+                  className="btn-ghost py-3 px-5 text-xs group"
                 >
                   <span>{t('hero.ctaServices')}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
 
                 <button
-                  onClick={() => setCurrentPage('contact')}
-                  className="px-6 py-3.5 rounded-lg text-sm font-semibold uppercase tracking-wider bg-white/5 border border-white/20 text-[#F5F5F3] hover:bg-white/10 hover:border-white/40 transition-all inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <span>{t('hero.ctaProject')}</span>
-                  <ArrowUpRight className="w-4 h-4 text-white/60" />
-                </button>
-
-                <button
+                  type="button"
                   onClick={() => openWhatsApp()}
-                  className="px-4 py-3.5 rounded-lg text-xs font-semibold bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] hover:bg-[#25D366]/20 transition-all inline-flex items-center gap-2 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-[#25D366]/12 border border-[#25D366]/35 text-[#25D366] hover:bg-[#25D366]/20 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   title="WhatsApp directo"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>
                 </button>
               </div>
+            </div>
+          </motion.div>
 
-              {/* Key Trust Signals */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-white/[0.08] text-xs text-white/60">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#7F77DD] shrink-0" />
-                  <span>Garantía técnica de 5 días</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#7F77DD] shrink-0" />
-                  <span>2 rondas de ajuste incluidas</span>
-                </div>
-                <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
-                  <Compass className="w-4 h-4 text-[#7F77DD] shrink-0" />
-                  <span>Tarifas transparentes en COP</span>
-                </div>
-              </div>
+          {/* Centerpiece: Full-Width Panoramic 3D Yavi Media Official Logo Sculpture (NO backdrop-blur over WebGL) */}
+          <div className="relative w-full rounded-3xl border border-white/[0.09] bg-[#07070B]/70 overflow-hidden">
+            <div className="relative w-full h-[230px] sm:h-[310px] lg:h-[375px]">
+              <YaviLogo3DScene materialMode={logoMaterial} className="w-full h-full" />
             </div>
 
-            {/* Right Column: Creative Studio Visual Asset Card */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-2xl p-2 bg-gradient-to-b from-white/15 via-white/5 to-white/0 shadow-2xl backdrop-blur-xl border border-white/10 group">
-                
-                {/* Visual Image Container */}
-                <div className="relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] bg-[#1A1A1A]">
-                  {!heroImgFailed ? (
-                    <img
-                      src={heroWorkspaceImg}
-                      alt="Yavi Media Studio Workspace & Creative Direction"
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      onError={() => setHeroImgFailed(true)}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-[#1E1E24] to-[#121214] text-center">
-                      <Palette className="w-12 h-12 text-[#7F77DD] mb-3" />
-                      <p className="font-bold text-white text-base">Yavi Media Studio</p>
-                      <p className="text-xs text-white/60">Creative Direction & Design Practice</p>
-                    </div>
-                  )}
+            {/* Interactive 3D Material / Texture Studio Bar (below canvas, never overlapping WebGL) */}
+            <div className="border-t border-white/[0.08] bg-[#0A0A0F] px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45 mr-1.5">
+                  {language === 'es' ? 'Textura 3D:' : '3D Texture:'}
+                </span>
+                {MATERIAL_OPTIONS.map((opt) => {
+                  const isActive = logoMaterial === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setLogoMaterial(opt.id)}
+                      aria-pressed={isActive}
+                      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? 'bg-[#F5F5F3] text-[#050507] shadow-sm'
+                          : 'bg-white/[0.04] border border-white/[0.1] text-white/75 hover:text-white hover:border-white/25'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 rounded-full border border-black/25 shrink-0"
+                        style={{ background: opt.swatch }}
+                        aria-hidden="true"
+                      />
+                      {getMaterialIcon(opt.id)}
+                      <span>{opt.label[language]}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-                  {/* Gradient overlay for readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
-
-                  {/* Image bottom info overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between gap-4">
-                    <div>
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#7F77DD]/80 backdrop-blur-md text-[10px] font-semibold text-white uppercase tracking-wider mb-1.5">
-                        <Sparkles className="w-3 h-3" />
-                        <span>Estudio Creativo</span>
-                      </div>
-                      <h3 className="text-base font-semibold text-white leading-snug drop-shadow-sm">
-                        Yavi Media Studio
-                      </h3>
-                      <p className="text-xs text-white/80">
-                        Barranquilla, Colombia · Proyectos remotos y presenciales
-                      </p>
-                    </div>
-
-                    <div className="shrink-0 text-right">
-                      <span className="inline-block px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-mono text-emerald-400">
-                        ● Activo
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating Studio Credentials Strip */}
-                <div className="mt-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between text-xs text-white/70">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#7F77DD]" />
-                    <span className="font-medium text-white/90">Dirección: Javier Escobar</span>
-                  </div>
-                  <span className="text-white/40 font-mono text-[11px]">yavimediastudio@gmail.com</span>
-                </div>
+              <div className="flex items-center gap-2 text-[11px] font-mono text-white/45 shrink-0">
+                <MousePointer2 className="w-3.5 h-3.5 text-[#00D2FF]" />
+                <span>
+                  {language === 'es'
+                    ? 'Arrastra para rotar · Clic para pulsar'
+                    : 'Drag to rotate · Click to pulse'}
+                </span>
               </div>
             </div>
+          </div>
 
+          {/* Clean Architectural Trust Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-5 mt-5 border-t border-white/[0.07] text-xs text-white/55">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#00D2FF] shrink-0" />
+              <span>
+                {language === 'es' ? 'Garantía técnica de 5 días' : '5-day technical warranty'}
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Clock className="w-4 h-4 text-[#FFB800] shrink-0" />
+              <span>
+                {language === 'es' ? '2 rondas de ajuste incluidas' : '2 revision rounds included'}
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Compass className="w-4 h-4 text-[#FF3D68] shrink-0" />
+              <span>
+                {language === 'es' ? 'Tarifas claras en COP' : 'Transparent COP rates'}
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. STUDIO PHILOSOPHY & ABOUT SUMMARY */}
-      <section className="py-20 lg:py-24 border-b border-white/[0.08] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <div className="lg:col-span-5">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#7F77DD]">
-                {t('home.aboutSummary.tag')}
+      {/* 2. FULL-BLEED KINETIC TYPOGRAPHY MARQUEE */}
+      <section
+        aria-label={language === 'es' ? 'Disciplinas del estudio' : 'Studio disciplines'}
+        className="w-full py-6 border-b border-white/[0.08] bg-[#08080C] overflow-hidden select-none"
+      >
+        <div className="animate-marquee flex items-center gap-10">
+          {[...marqueeItems, ...marqueeItems].map((label, idx) => (
+            <div key={idx} className="flex items-center gap-10 shrink-0">
+              <span className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white/85">
+                {label}
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#F5F5F3] mt-3 mb-6 leading-tight">
+              <span
+                className="w-2.5 h-2.5 rotate-45 shrink-0"
+                style={{ backgroundColor: SPECTRUM_ACCENTS[idx % SPECTRUM_ACCENTS.length] }}
+                aria-hidden="true"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. ASYMMETRIC EDITORIAL PORTFOLIO SHOWCASE */}
+      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <p className="eyebrow mb-3">
+                <span className="w-6 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+                <span>{t('home.selectedProjects.tag')}</span>
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#F5F5F3] tracking-tight leading-[1.04]">
+                {t('home.selectedProjects.title')}
+              </h2>
+              <p className="text-sm sm:text-base text-white/55 mt-3 max-w-xl leading-relaxed">
+                {t('home.selectedProjects.subtitle')}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setCurrentPage('portfolio')}
+              className="btn-ghost text-xs py-3 px-6 self-start md:self-auto group"
+            >
+              <span>{t('home.selectedProjects.viewAll')}</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
+
+          {/* Asymmetric Gallery Grid: Lead #1 project (Buffalo Grill) spans 2 columns on desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+            {featuredProjects.map((project, index) => {
+              const isLead = index === 0;
+              return (
+                <SpotlightCard
+                  key={project.id}
+                  tilt
+                  onClick={() => setActiveModalProject(project)}
+                  className={`group cursor-pointer rounded-2xl overflow-hidden flex flex-col ${
+                    isLead ? 'md:col-span-2 lg:col-span-2 yavi-spectrum-border' : ''
+                  }`}
+                >
+                  <div
+                    className={`relative overflow-hidden bg-[#08080C] ${
+                      isLead ? 'aspect-[16/9]' : 'aspect-[16/11]'
+                    }`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading={isLead ? 'eager' : 'lazy'}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/90 via-[#050507]/15 to-transparent" />
+
+                    {/* Top index & action cue */}
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                      <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-white/85 bg-[#050507]/80 px-2.5 py-1 rounded-md border border-white/12 tabular-nums">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div className="w-9 h-9 rounded-full bg-[#F5F5F3] text-[#050507] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </div>
+                    </div>
+
+                    {/* Bottom overlay for lead showcase */}
+                    {isLead && (
+                      <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#FFB800] mb-1">
+                            {language === 'es' ? 'Proyecto destacado' : 'Featured Case'} ·{' '}
+                            {project.client} · {project.year}
+                          </p>
+                          <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+                            {project.title}
+                          </h3>
+                        </div>
+                        {project.documentPages && project.documentPages.length > 0 && (
+                          <span className="text-[11px] font-mono font-bold text-[#00D2FF] bg-[#050507]/85 border border-[#00D2FF]/35 px-3 py-1 rounded-full tabular-nums">
+                            PDF · {project.documentPages.length}{' '}
+                            {language === 'es' ? 'PÁGINAS' : 'PAGES'}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between relative z-10">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-white/45 mb-2">
+                        <span
+                          className="font-semibold uppercase tracking-wider"
+                          style={{ color: SPECTRUM_ACCENTS[index % SPECTRUM_ACCENTS.length] }}
+                        >
+                          {project.categoryLabel[language]}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{project.client || 'Yavi Media'}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="tabular-nums">{project.year}</span>
+                      </div>
+
+                      {!isLead && (
+                        <h3 className="text-lg font-bold text-[#F5F5F3] group-hover:text-white transition-colors leading-snug">
+                          {project.title}
+                        </h3>
+                      )}
+
+                      <p
+                        className={`text-xs sm:text-sm text-white/60 leading-relaxed ${
+                          isLead ? 'mt-1 line-clamp-2 max-w-2xl' : 'mt-2 line-clamp-2'
+                        }`}
+                      >
+                        {project.description[language]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs">
+                      <span className="text-white/45 font-mono">
+                        {project.documentPages && project.documentPages.length > 0
+                          ? language === 'es'
+                            ? `Visor interactivo (${project.documentPages.length} págs)`
+                            : `Interactive viewer (${project.documentPages.length} pgs)`
+                          : project.deliverables
+                          ? `${project.deliverables[language].length} ${
+                              language === 'es' ? 'entregables' : 'deliverables'
+                            }`
+                          : language === 'es'
+                          ? 'Caso de estudio'
+                          : 'Case study'}
+                      </span>
+                      <span className="text-white/85 font-semibold group-hover:text-[#00D2FF] transition-colors">
+                        {language === 'es' ? 'Abrir proyecto →' : 'Open project →'}
+                      </span>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. STUDIO MANIFESTO & DIFFERENTIAL PILLARS */}
+      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#07070B] relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-5">
+              <p className="eyebrow mb-3">
+                <span className="w-6 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+                <span>{t('home.aboutSummary.tag')}</span>
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#F5F5F3] leading-[1.04] mb-6">
                 {t('home.aboutSummary.title')}
               </h2>
-              <div className="space-y-4 text-sm sm:text-base text-white/70 leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-white/65 leading-relaxed">
                 <p>{t('home.aboutSummary.p1')}</p>
                 <p>{t('home.aboutSummary.p2')}</p>
               </div>
 
               <div className="mt-8">
                 <button
+                  type="button"
                   onClick={() => setCurrentPage('about')}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#7F77DD] hover:text-[#9F97F0] transition-colors cursor-pointer group"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#F5F5F3] hover:text-[#00D2FF] transition-colors cursor-pointer group"
                 >
                   <span>{t('home.aboutSummary.link')}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -258,328 +489,221 @@ export const HomeView: React.FC = () => {
               </div>
             </div>
 
-            {/* Differential Points Grid */}
+            {/* Numbered Editorial Pillars */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              
-              <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">
-                <div className="w-9 h-9 rounded-lg bg-[#7F77DD]/10 border border-[#7F77DD]/30 flex items-center justify-center text-[#7F77DD] mb-4">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-semibold text-white mb-2">
-                  {t('home.diff1.title')}
-                </h3>
-                <p className="text-xs text-white/60 leading-relaxed">
-                  {t('home.diff1.desc')}
-                </p>
-              </div>
-
-              <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">
-                <div className="w-9 h-9 rounded-lg bg-[#7F77DD]/10 border border-[#7F77DD]/30 flex items-center justify-center text-[#7F77DD] mb-4">
-                  <FileCheck className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-semibold text-white mb-2">
-                  {t('home.diff2.title')}
-                </h3>
-                <p className="text-xs text-white/60 leading-relaxed">
-                  {t('home.diff2.desc')}
-                </p>
-              </div>
-
-              <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">
-                <div className="w-9 h-9 rounded-lg bg-[#7F77DD]/10 border border-[#7F77DD]/30 flex items-center justify-center text-[#7F77DD] mb-4">
-                  <Palette className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-semibold text-white mb-2">
-                  {t('home.diff3.title')}
-                </h3>
-                <p className="text-xs text-white/60 leading-relaxed">
-                  {t('home.diff3.desc')}
-                </p>
-              </div>
-
-              <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">
-                <div className="w-9 h-9 rounded-lg bg-[#7F77DD]/10 border border-[#7F77DD]/30 flex items-center justify-center text-[#7F77DD] mb-4">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-semibold text-white mb-2">
-                  {t('home.diff4.title')}
-                </h3>
-                <p className="text-xs text-white/60 leading-relaxed">
-                  {t('home.diff4.desc')}
-                </p>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SELECTED WORK / PORTFOLIO HIGHLIGHTS */}
-      <section className="py-20 lg:py-24 border-b border-white/[0.08] bg-[#0A0A0A]/50 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#7F77DD]">
-                {t('home.selectedProjects.tag')}
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#F5F5F3] mt-2">
-                {t('home.selectedProjects.title')}
-              </h2>
-              <p className="text-sm text-white/60 mt-2 max-w-xl">
-                {t('home.selectedProjects.subtitle')}
-              </p>
-            </div>
-
-            <button
-              onClick={() => setCurrentPage('portfolio')}
-              className="px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-[#F5F5F3] transition-all self-start md:self-auto cursor-pointer inline-flex items-center gap-2 group"
-            >
-              <span>{t('home.selectedProjects.viewAll')}</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-          </div>
-
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProjects.map((project) => (
-              <div
-                key={project.id}
-                onClick={() => setActiveModalProject(project)}
-                className="group cursor-pointer rounded-xl bg-white/[0.03] border border-white/[0.08] overflow-hidden hover:border-[#7F77DD]/50 transition-all flex flex-col"
-              >
-                {/* Thumbnail */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-black/40">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              {[
+                { num: '01', title: t('home.diff1.title'), desc: t('home.diff1.desc'), color: '#00D2FF' },
+                { num: '02', title: t('home.diff2.title'), desc: t('home.diff2.desc'), color: '#FFB800' },
+                { num: '03', title: t('home.diff3.title'), desc: t('home.diff3.desc'), color: '#FF3D68' },
+                { num: '04', title: t('home.diff4.title'), desc: t('home.diff4.desc'), color: '#8B5CF6' },
+              ].map((pillar) => (
+                <SpotlightCard key={pillar.num} className="p-7 rounded-2xl overflow-hidden">
+                  <div
+                    className="w-10 h-[2px] mb-6"
+                    style={{ backgroundColor: pillar.color }}
+                    aria-hidden="true"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
-                  
-                  {/* Category Pill */}
-                  <div className="absolute top-3 left-3">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-black/70 backdrop-blur-md border border-white/15 text-white">
-                      {getCategoryIcon(project.category)}
-                      <span>
-                        {project.categoryLabel[language]}
-                      </span>
-                    </span>
-                  </div>
-
-                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center shadow-lg">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Project Info */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="text-[11px] font-mono text-white/50 uppercase tracking-wider block mb-1">
-                      {project.client || 'Yavi Media'} · {project.year}
-                    </span>
-                    <h3 className="text-base font-semibold text-white group-hover:text-[#7F77DD] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs text-white/60 mt-1.5 line-clamp-2 leading-relaxed">
-                      {project.description[language]}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-white/50">
-                    <span>
-                      {project.deliverables ? `${project.deliverables[language].length} entregables` : 'Ver detalles'}
-                    </span>
-                    <span className="text-[#7F77DD] font-medium group-hover:underline">Ver caso de estudio →</span>
-                  </div>
-                </div>
-              </div>
-            ))}
+                  <span className="font-mono text-xs text-white/40 block mb-2">{pillar.num}</span>
+                  <h3 className="text-lg font-bold text-[#F5F5F3] mb-2.5 leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/60 leading-relaxed">{pillar.desc}</p>
+                </SpotlightCard>
+              ))}
+            </div>
           </div>
-
         </div>
       </section>
 
-      {/* 4. FEATURED COMMERCIAL SERVICES */}
-      <section className="py-20 lg:py-24 border-b border-white/[0.08] relative">
+      {/* 5. EDITORIAL NUMBERED SERVICES INDEX */}
+      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#7F77DD]">
-                {t('home.featuredServices.tag')}
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#F5F5F3] mt-2">
+              <p className="eyebrow mb-3">
+                <span className="w-6 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+                <span>{t('home.featuredServices.tag')}</span>
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#F5F5F3] leading-[1.04]">
                 {t('home.featuredServices.title')}
               </h2>
-              <p className="text-sm text-white/60 mt-2 max-w-xl">
+              <p className="text-sm sm:text-base text-white/55 mt-3 max-w-xl">
                 {t('home.featuredServices.subtitle')}
               </p>
             </div>
 
             <button
+              type="button"
               onClick={() => setCurrentPage('services')}
-              className="px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-[#F5F5F3] transition-all self-start md:self-auto cursor-pointer inline-flex items-center gap-2 group"
+              className="btn-ghost text-xs py-3 px-6 self-start md:self-auto group"
             >
               <span>{t('home.featuredServices.viewAll')}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
-          {/* Services Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredServices.map((service) => (
-              <div
-                key={service.id}
-                className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#7F77DD]">
-                      {service.category === 'graphic_design' && (language === 'es' ? 'Diseño Gráfico' : 'Graphic Design')}
-                      {service.category === 'social_media' && (language === 'es' ? 'Redes Sociales' : 'Social Media')}
-                      {service.category === 'visual_identity' && (language === 'es' ? 'Branding' : 'Branding')}
-                      {service.category === 'web_design' && (language === 'es' ? 'Diseño Web Lovable' : 'Lovable Web')}
-                    </span>
-                    <span className="text-xs text-white/40">
-                      {service.turnaround ? service.turnaround[language] : ''}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-bold text-white mb-2 leading-snug">
-                    {service.name[language]}
-                  </h3>
-
-                  <div className="mb-4">
-                    <span className="text-2xl font-bold text-white tracking-tight">
-                      {service.formattedPrice[language]}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-white/60 mb-5 leading-relaxed line-clamp-3">
-                    {service.shortDescription[language]}
-                  </p>
-
-                  <div className="space-y-2 mb-6 pt-4 border-t border-white/[0.06]">
-                    {service.includes[language].slice(0, 3).map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-white/70">
-                        <Check className="w-3.5 h-3.5 text-[#7F77DD] shrink-0 mt-0.5" />
-                        <span className="line-clamp-1">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => {
-                    setCurrentPage('contact');
-                  }}
-                  className="w-full py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-[#7F77DD] text-white hover:text-white transition-all text-center cursor-pointer"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {featuredServices.map((service, idx) => {
+              const accent = SPECTRUM_ACCENTS[idx % SPECTRUM_ACCENTS.length];
+              return (
+                <SpotlightCard
+                  key={service.id}
+                  className="p-7 sm:p-8 rounded-2xl flex flex-col justify-between"
                 >
-                  {language === 'es' ? 'Cotizar servicio' : 'Inquire Service'}
-                </button>
-              </div>
-            ))}
-          </div>
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-4 pb-5 mb-5 border-b border-white/[0.08]">
+                      <div className="flex items-center gap-3 text-xs font-mono">
+                        <span className="text-white/40">{String(idx + 1).padStart(2, '0')}</span>
+                        <span className="uppercase tracking-wider font-semibold" style={{ color: accent }}>
+                          {service.category === 'graphic_design' &&
+                            (language === 'es' ? 'Diseño Gráfico' : 'Graphic Design')}
+                          {service.category === 'social_media' &&
+                            (language === 'es' ? 'Redes Sociales' : 'Social Media')}
+                          {service.category === 'visual_identity' && 'Branding'}
+                          {service.category === 'web_design' &&
+                            (language === 'es' ? 'Diseño Web' : 'Web Design')}
+                        </span>
+                      </div>
+                      {service.turnaround && (
+                        <span className="text-xs font-mono text-white/45">
+                          {service.turnaround[language]}
+                        </span>
+                      )}
+                    </div>
 
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-4">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#F5F5F3] leading-tight">
+                        {service.name[language]}
+                      </h3>
+                      <span className="text-2xl font-extrabold text-white tracking-tight tabular-nums shrink-0">
+                        {service.formattedPrice[language]}
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-white/60 leading-relaxed mb-6">
+                      {service.shortDescription[language]}
+                    </p>
+
+                    <div className="space-y-2 mb-7">
+                      {service.includes[language].slice(0, 3).map((item, i) => (
+                        <div key={i} className="flex items-start gap-2.5 text-xs text-white/75">
+                          <Check className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: accent }} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sessionStorage.setItem('yavi_quote_ref', service.name[language]);
+                      setCurrentPage('contact');
+                    }}
+                    className="relative z-10 w-full py-3.5 px-5 rounded-full bg-white/[0.06] hover:bg-[#F5F5F3] text-[#F5F5F3] hover:text-[#050507] border border-white/12 text-xs font-bold uppercase tracking-[0.14em] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>{language === 'es' ? 'Cotizar servicio' : 'Inquire Service'}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </SpotlightCard>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 4B. DESCARGAR BROCHURE DE SERVICIOS */}
+      {/* 6. DESCARGAR BROCHURE DE SERVICIOS (PRESERVED WITH 19-PAGE VIEWER) */}
       <BrochureSection variant="section" />
 
-      {/* 5. WORKFLOW & PROCESS OVERVIEW */}
-      <section className="py-20 lg:py-24 border-b border-white/[0.08] bg-[#0A0A0A]/50 relative">
+      {/* 7. STUDIO WORKFLOW STRIP */}
+      <section className="py-24 lg:py-28 border-b border-white/[0.08] bg-[#07070B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#7F77DD]">
-              {t('home.processSummary.tag')}
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#F5F5F3] mt-2 mb-4">
-              {t('home.processSummary.title')}
-            </h2>
-            <p className="text-sm text-white/60">
-              {language === 'es'
-                ? 'Un marco de trabajo claro para evitar reprocesos, garantizar cumplimiento y dar tranquilidad desde el primer día.'
-                : 'A transparent workflow designed to eliminate friction, ensure delivery, and provide peace of mind.'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] relative">
-              <span className="text-2xl font-mono font-bold text-[#7F77DD]/40 block mb-3">01</span>
-              <h3 className="text-base font-semibold text-white mb-2">Diagnóstico y Brief</h3>
-              <p className="text-xs text-white/60 leading-relaxed">
-                {language === 'es'
-                  ? 'Analizamos tus necesidades, contexto competitivo y objetivos antes de presentar una propuesta formal.'
-                  : 'We analyze your requirements, competitive context, and goals before formulating a formal proposal.'}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <p className="eyebrow mb-3">
+                <span className="w-6 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+                <span>{t('home.processSummary.tag')}</span>
               </p>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#F5F5F3] leading-[1.04]">
+                {t('home.processSummary.title')}
+              </h2>
             </div>
 
-            <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] relative">
-              <span className="text-2xl font-mono font-bold text-[#7F77DD]/40 block mb-3">02</span>
-              <h3 className="text-base font-semibold text-white mb-2">Propuesta & Anticipo (50%)</h3>
-              <p className="text-xs text-white/60 leading-relaxed">
-                {language === 'es'
-                  ? 'Definimos entregables precisos, cronograma y condiciones. Se inicia con el 50% de anticipo acordado.'
-                  : 'Precise scope, timeline, and terms established. Production begins upon receipt of the 50% deposit.'}
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] relative">
-              <span className="text-2xl font-mono font-bold text-[#7F77DD]/40 block mb-3">03</span>
-              <h3 className="text-base font-semibold text-white mb-2">Desarrollo & 2 Ajustes</h3>
-              <p className="text-xs text-white/60 leading-relaxed">
-                {language === 'es'
-                  ? 'Ejecución visual con 2 rondas formales de revisión para pulir cada detalle a satisfacción.'
-                  : 'Design execution with 2 formal revision rounds included to refine every deliverable to satisfaction.'}
-              </p>
-            </div>
-
-            <div className="p-6 rounded-xl bg-white/[0.03] border border-white/[0.08] relative">
-              <span className="text-2xl font-mono font-bold text-[#7F77DD]/40 block mb-3">04</span>
-              <h3 className="text-base font-semibold text-white mb-2">Entrega & Garantía (5 Días)</h3>
-              <p className="text-xs text-white/60 leading-relaxed">
-                {language === 'es'
-                  ? 'Saldo final, entrega de artes finales en alta resolución o web activa, con 5 días de soporte técnico.'
-                  : 'Final payment, handoff of high-res master files or live web deployment, with 5 days of warranty.'}
-              </p>
-            </div>
-
-          </div>
-
-          <div className="text-center mt-12">
             <button
+              type="button"
               onClick={() => setCurrentPage('process')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#7F77DD] hover:text-[#9F97F0] transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white/75 hover:text-[#00D2FF] transition-colors cursor-pointer group self-start md:self-auto"
             >
               <span>{t('home.processSummary.link')}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
-        </div>
-      </section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                num: '01',
+                title: language === 'es' ? 'Diagnóstico y Brief' : 'Diagnosis & Brief',
+                desc:
+                  language === 'es'
+                    ? 'Analizamos tus objetivos, contexto competitivo y alcance antes de emitir una propuesta.'
+                    : 'We analyze your goals, competitive context, and scope before crafting a formal proposal.',
+                color: '#00D2FF',
+              },
+              {
+                num: '02',
+                title: language === 'es' ? 'Propuesta & 50%' : 'Proposal & 50%',
+                desc:
+                  language === 'es'
+                    ? 'Entregables claros, cronograma oficial y reserva de producción con el 50% de anticipo.'
+                    : 'Clear deliverables, official timeline, and production kickoff upon 50% advance deposit.',
+                color: '#FFB800',
+              },
+              {
+                num: '03',
+                title: language === 'es' ? 'Diseño & 2 Ajustes' : 'Craft & 2 Revisions',
+                desc:
+                  language === 'es'
+                    ? 'Ejecución creativa con 2 rondas formales de calibración para perfeccionar cada pieza.'
+                    : 'Creative execution with 2 formal calibration rounds included to refine every detail.',
+                color: '#FF3D68',
+              },
+              {
+                num: '04',
+                title: language === 'es' ? 'Entrega & Garantía' : 'Delivery & Warranty',
+                desc:
+                  language === 'es'
+                    ? 'Saldo final, archivos maestros en alta resolución o web activa con 5 días de garantía.'
+                    : 'Final settlement, high-res master assets or live deployment backed by a 5-day warranty.',
+                color: '#8B5CF6',
+              },
+            ].map((step) => (
+              <SpotlightCard key={step.num} className="p-6 rounded-2xl">
+                <span
+                  className="font-display text-4xl font-extrabold block mb-4 leading-none"
+                  style={{ color: step.color }}
+                >
+                  {step.num}
+                </span>
+                <h3 className="text-base font-bold text-[#F5F5F3] mb-2">{step.title}</h3>
+                <p className="text-xs text-white/60 leading-relaxed">{step.desc}</p>
+              </SpotlightCard>
+            ))}
+          </div>
 
-      {/* 6. TRUST & GUARANTEE BANNER */}
-      <section className="py-14 border-b border-white/[0.08] bg-gradient-to-r from-white/[0.02] via-[#7F77DD]/5 to-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-8 rounded-2xl bg-white/[0.03] border border-white/10">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#7F77DD]/20 border border-[#7F77DD]/40 flex items-center justify-center text-[#7F77DD] shrink-0">
-                <Award className="w-6 h-6" />
+          {/* Official 5-Day Technical Warranty Strip */}
+          <div className="mt-10 p-6 sm:p-8 rounded-2xl bg-[#0C0C11] border border-white/[0.08] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/12 flex items-center justify-center text-[#00D2FF] shrink-0">
+                <Award className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-base font-semibold text-white">
-                  {language === 'es' ? 'Garantía Técnica Oficial de 5 Días' : 'Official 5-Day Technical Warranty'}
+                <h4 className="text-base font-bold text-[#F5F5F3]">
+                  {language === 'es'
+                    ? 'Garantía Técnica Oficial de 5 Días'
+                    : 'Official 5-Day Technical Warranty'}
                 </h4>
-                <p className="text-xs text-white/60 mt-0.5">
+                <p className="text-xs text-white/60 mt-0.5 leading-relaxed">
                   {language === 'es'
                     ? 'Cualquier error tipográfico menor o desajuste técnico se corrige sin costo adicional dentro de los 5 días posteriores a la entrega.'
                     : 'Any minor technical flaw or typographical slip is rectified at zero charge within 5 days of final delivery.'}
@@ -589,14 +713,16 @@ export const HomeView: React.FC = () => {
 
             <div className="flex items-center gap-3 shrink-0">
               <button
+                type="button"
                 onClick={() => setCurrentPage('faq')}
-                className="px-4 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-full text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.14] text-white transition-colors cursor-pointer"
               >
                 {language === 'es' ? 'Preguntas Frecuentes' : 'FAQ'}
               </button>
               <button
+                type="button"
                 onClick={() => setCurrentPage('terms')}
-                className="px-4 py-2 rounded-lg text-xs font-semibold bg-white/5 border border-white/10 hover:bg-white/10 text-white/80 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-full text-xs font-semibold border border-white/14 hover:bg-white/[0.08] text-white/80 transition-colors cursor-pointer"
               >
                 {language === 'es' ? 'Ver Términos' : 'View Terms'}
               </button>
@@ -605,49 +731,55 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. FINAL CALL TO ACTION */}
-      <section className="py-20 lg:py-24 relative overflow-hidden">
+      {/* 8. MONUMENTAL FINAL CALL TO ACTION */}
+      <section className="py-24 lg:py-32 bg-[#050507] relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#7F77DD]">
+          <div className="w-20 h-[2px] yavi-spectrum-line mx-auto mb-6" aria-hidden="true" />
+          <p className="text-[11px] font-mono uppercase tracking-[0.26em] text-white/50 mb-4">
             Yavi Media Studio · Barranquilla, COL
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-bold text-[#F5F5F3] mt-3 mb-6 tracking-tight">
+          </p>
+          <h2
+            className="font-display font-extrabold text-[#F5F5F3] tracking-tight leading-[1.02] mb-6"
+            style={{ fontSize: 'clamp(2.3rem, 5.2vw, 4.4rem)' }}
+          >
             {t('home.cta.title')}
           </h2>
-          <p className="text-base sm:text-lg text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-base sm:text-lg text-white/65 max-w-2xl mx-auto mb-10 leading-relaxed">
             {t('home.cta.desc')}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
+              type="button"
               onClick={() => openWhatsApp()}
-              className="px-6 py-3.5 rounded-lg text-sm font-semibold uppercase tracking-wider bg-[#25D366] text-black hover:bg-[#20bd5a] transition-all shadow-lg hover:shadow-[#25D366]/20 inline-flex items-center gap-2 cursor-pointer font-sans"
+              className="px-7 py-4 rounded-full text-xs font-bold uppercase tracking-[0.14em] bg-[#25D366] text-[#050507] hover:bg-[#20bd5a] transition-transform hover:-translate-y-0.5 inline-flex items-center gap-2 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-black" />
+              <MessageCircle className="w-4 h-4 fill-[#050507]" />
               <span>{t('home.cta.btnWhatsApp')}</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setCurrentPage('contact')}
-              className="px-6 py-3.5 rounded-lg text-sm font-semibold uppercase tracking-wider bg-white/10 hover:bg-white/20 border border-white/20 text-[#F5F5F3] transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="btn-primary py-4 px-7 group"
             >
               <span>{t('home.cta.btnForm')}</span>
-              <ArrowUpRight className="w-4 h-4 text-white/60" />
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* Interactive Project Modal */}
+      {/* Interactive Project Modal (includes 8-page Buffalo Grill Menu viewer) */}
       <ProjectModal
         project={activeModalProject}
         onClose={() => setActiveModalProject(null)}
-        onQuoteSimilar={() => {
+        onQuoteSimilar={(title) => {
           setActiveModalProject(null);
+          if (title) sessionStorage.setItem('yavi_quote_ref', title);
           setCurrentPage('contact');
         }}
       />
-
     </div>
   );
 };

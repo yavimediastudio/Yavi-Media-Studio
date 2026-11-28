@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { updateDocumentHead } from '../../utils/seo';
-import { Shield, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export const TermsView: React.FC = () => {
   const { language, t } = useLanguage();
@@ -11,36 +10,35 @@ export const TermsView: React.FC = () => {
   }, [language, t]);
 
   return (
-    <div className="w-full py-12 lg:py-20 text-[#F5F5F3]">
+    <div className="w-full py-16 lg:py-24 text-[#F5F5F3] bg-[#050507]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="mb-12 pb-8 border-b border-white/10">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#7F77DD] mb-2">
-            <FileText className="w-4 h-4" />
+        <div className="mb-12 pb-8 border-b border-white/[0.08]">
+          <p className="eyebrow mb-4">
+            <span className="w-8 h-[2px] yavi-spectrum-line" aria-hidden="true" />
             <span>Yavi Media Studio · Marco Contractual</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F5F5F3]">
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#F5F5F3]">
             {t('terms.header.title')}
           </h1>
-          <p className="mt-3 text-sm text-white/70 leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-white/65 leading-relaxed">
             {t('terms.header.subtitle')}
           </p>
-          <div className="mt-4 text-xs text-white/40">
+          <div className="mt-4 text-xs font-mono text-white/40">
             {language === 'es'
               ? 'Última actualización: Noviembre 2026 · Válido para Colombia y contrataciones internacionales.'
               : 'Last updated: November 2026 · Valid for Colombia and international contracts.'}
           </div>
         </div>
 
-        {/* Content Clauses */}
         <div className="space-y-10 text-xs sm:text-sm text-white/70 leading-relaxed">
-          
-          {/* 1. Proceso de contratación y pagos */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">1.</span>
-              <span>{language === 'es' ? 'Proceso de contratación y política de pagos (50/50)' : 'Contracting Process & 50/50 Payment Policy'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#00D2FF]">01.</span>
+              <span>
+                {language === 'es'
+                  ? 'Proceso de contratación y política de pagos (50/50)'
+                  : 'Contracting Process & 50/50 Payment Policy'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -54,11 +52,14 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 2. Rondas de ajustes */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">2.</span>
-              <span>{language === 'es' ? 'Rondas de ajustes y revisiones' : 'Revision Rounds & Calibration'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#FFB800]">02.</span>
+              <span>
+                {language === 'es'
+                  ? 'Rondas de ajustes y revisiones'
+                  : 'Revision Rounds & Calibration'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -67,11 +68,14 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 3. Urgencias y plazos reducidos */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">3.</span>
-              <span>{language === 'es' ? 'Proyectos urgentes y recargos' : 'Urgent Projects & Rush Surcharges'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#FF3D68]">03.</span>
+              <span>
+                {language === 'es'
+                  ? 'Proyectos urgentes y recargos'
+                  : 'Urgent Projects & Rush Surcharges'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -80,10 +84,9 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 4. Validez de cotizaciones */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">4.</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#8B5CF6]">04.</span>
               <span>{language === 'es' ? 'Validez de cotizaciones' : 'Quotation Validity'}</span>
             </h2>
             <p>
@@ -93,11 +96,14 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 5. Retrasos por parte del cliente y pausas */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">5.</span>
-              <span>{language === 'es' ? 'Retrasos del cliente y suspensión de proyectos' : 'Client Delays & Project Pause Policy'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#00D2FF]">05.</span>
+              <span>
+                {language === 'es'
+                  ? 'Retrasos del cliente y suspensión de proyectos'
+                  : 'Client Delays & Project Pause Policy'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -106,11 +112,14 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 6. Garantía de servicio */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">6.</span>
-              <span>{language === 'es' ? 'Garantía técnica y de cumplimiento' : 'Technical Warranty & Scope Conformance'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#FFB800]">06.</span>
+              <span>
+                {language === 'es'
+                  ? 'Garantía técnica y de cumplimiento'
+                  : 'Technical Warranty & Scope Conformance'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -119,11 +128,14 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 7. Derechos de autor y uso comercial */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">7.</span>
-              <span>{language === 'es' ? 'Propiedad intelectual, derechos de autor y portafolio' : 'Intellectual Property, Licensing & Portfolio Rights'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#FF3D68]">07.</span>
+              <span>
+                {language === 'es'
+                  ? 'Propiedad intelectual, derechos de autor y portafolio'
+                  : 'Intellectual Property, Licensing & Portfolio Rights'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -137,11 +149,14 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 8. Cancelaciones y reembolsos */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">8.</span>
-              <span>{language === 'es' ? 'Cancelaciones y marco legal' : 'Cancellations & Legal Framework'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#8B5CF6]">08.</span>
+              <span>
+                {language === 'es'
+                  ? 'Cancelaciones y marco legal'
+                  : 'Cancellations & Legal Framework'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -150,11 +165,14 @@ export const TermsView: React.FC = () => {
             </p>
           </section>
 
-          {/* 9. Confidencialidad */}
           <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2">
-              <span className="font-mono text-[#7F77DD]">9.</span>
-              <span>{language === 'es' ? 'Confidencialidad y testimonios' : 'Confidentiality & Testimonials'}</span>
+            <h2 className="text-base sm:text-lg font-bold text-[#F5F5F3] flex items-center gap-2.5">
+              <span className="font-mono text-[#00D2FF]">09.</span>
+              <span>
+                {language === 'es'
+                  ? 'Confidencialidad y testimonios'
+                  : 'Confidentiality & Testimonials'}
+              </span>
             </h2>
             <p>
               {language === 'es'
@@ -162,9 +180,7 @@ export const TermsView: React.FC = () => {
                 : 'All commercial, strategic, and technical materials supplied by the client are handled with professional discretion and used solely for the agreed deliverables. Testimonials or brand marks are only published with explicit consent.'}
             </p>
           </section>
-
         </div>
-
       </div>
     </div>
   );

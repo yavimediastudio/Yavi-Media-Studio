@@ -34,6 +34,9 @@ export interface PortfolioItem {
   deliverables?: { es: string[]; en: string[] };
   highlightMetric?: { es: string; en: string };
   pdfUrl?: string;
+  pdfLabel?: { es: string; en: string };
+  pdfFilename?: string;
+  documentPages?: { number: number; src: string; label: { es: string; en: string } }[];
   gallery?: { type: string; src: string; alt_es?: string; alt_en?: string }[];
   tools?: string[];
   externalUrl?: string;

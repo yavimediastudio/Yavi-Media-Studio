@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -47,21 +48,29 @@ const MainContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0F0F0F] text-[#F5F5F3] selection:bg-[#7F77DD]/30 selection:text-white">
-      {/* 3-Zone Top Bar Navigation */}
-      <Header />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#050507] text-[#F5F5F3] selection:bg-[#00D2FF]/25 selection:text-white">
+        <Header />
 
-      {/* Main View Router */}
-      <main className="flex-grow">
-        {renderCurrentView()}
-      </main>
+        <main className="flex-grow">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentPage}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {renderCurrentView()}
+            </motion.div>
+          </AnimatePresence>
+        </main>
 
-      {/* Floating direct WhatsApp affordance */}
-      <WhatsAppButton />
+        <WhatsAppButton />
 
-      {/* Complete Footer with legal, hours, and navigation */}
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 };
 
