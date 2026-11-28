@@ -142,70 +142,75 @@ export const HomeView: React.FC = () => {
 
   return (
     <div className="w-full text-[#F5F5F3] bg-[#050507]">
-      {/* 1. AVANT-GARDE 3D OFFICIAL LOGO HERO STAGE */}
+      {/* 1. AVANT-GARDE EDITORIAL HERO */}
       <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#050507]">
         {/* Architectural hairline grid */}
         <div className="grid-lines absolute inset-0 pointer-events-none opacity-65" aria-hidden="true" />
+        {/* Subtle Yavi spectrum ambient glow */}
+        <div
+          className="pointer-events-none absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full opacity-20 blur-[120px]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(0,210,255,0.45) 0%, rgba(255,61,104,0.32) 48%, rgba(5,5,7,0) 75%)',
+          }}
+          aria-hidden="true"
+        />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-8 pb-10 lg:pt-10 lg:pb-12">
-          {/* Top Editorial Row: Monumental Headline + Value Prop & CTAs */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-16 pb-14 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-4 lg:mb-5"
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-white/55 mb-3.5">
-                <span className="inline-block w-8 h-[2px] yavi-spectrum-line" aria-hidden="true" />
-                <span className="text-white/90 font-semibold">{t('hero.badge')}</span>
-                <span aria-hidden="true" className="text-white/25">
-                  ·
-                </span>
-                <span>Barranquilla, COL</span>
-              </div>
-
-              <h1
-                className="font-display font-extrabold tracking-[-0.04em] text-[#F5F5F3] leading-[0.98]"
-                style={{ fontSize: 'clamp(2.15rem, 4.3vw, 3.85rem)' }}
-              >
-                {language === 'es' ? (
-                  <>
-                    Ideas que toman forma.
-                    <br />
-                    Marcas con <span className="yavi-spectrum-text">impacto visual.</span>
-                  </>
-                ) : (
-                  <>
-                    Ideas taking form.
-                    <br />
-                    Brands with <span className="yavi-spectrum-text">visual impact.</span>
-                  </>
-                )}
-              </h1>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-white/55 mb-6">
+              <span className="inline-block w-10 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+              <span className="text-white/90 font-semibold">{t('hero.badge')}</span>
+              <span aria-hidden="true" className="text-white/25">
+                ·
+              </span>
+              <span>Barranquilla, COL</span>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-end gap-4">
-              <p className="text-sm sm:text-[15px] text-white/65 leading-relaxed lg:text-right max-w-md">
+            <h1
+              className="font-display font-extrabold tracking-[-0.04em] text-[#F5F5F3] leading-[0.95] max-w-5xl"
+              style={{ fontSize: 'clamp(2.75rem, 6.2vw, 5.75rem)' }}
+            >
+              {language === 'es' ? (
+                <>
+                  Ideas que toman forma.
+                  <br />
+                  Marcas con <span className="yavi-spectrum-text">impacto visual.</span>
+                </>
+              ) : (
+                <>
+                  Ideas taking form.
+                  <br />
+                  Brands with <span className="yavi-spectrum-text">visual impact.</span>
+                </>
+              )}
+            </h1>
+
+            <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <p className="lg:col-span-6 text-base sm:text-lg text-white/65 leading-relaxed max-w-xl">
                 {language === 'es'
-                  ? 'Identidad visual, diseño editorial, web y audiovisual con dirección creativa propia para marcas que lideran.'
-                  : 'Visual identity, editorial design, web platforms, and audiovisual craft built for brands that lead.'}
+                  ? 'Identidad visual, diseño editorial, plataformas web y producción audiovisual con dirección creativa propia para marcas que lideran.'
+                  : 'Visual identity, editorial design, web platforms, and audiovisual craft with original art direction built for brands that lead.'}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setCurrentPage('portfolio')}
-                  className="btn-primary py-3 px-5 text-xs group"
+                  className="btn-primary py-3.5 px-6 text-xs group"
                 >
-                  <span>{language === 'es' ? 'Portafolio' : 'Portfolio'}</span>
+                  <span>{language === 'es' ? 'Ver Portafolio' : 'View Portfolio'}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setCurrentPage('services')}
-                  className="btn-ghost py-3 px-5 text-xs group"
+                  className="btn-ghost py-3.5 px-6 text-xs group"
                 >
                   <span>{t('hero.ctaServices')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -214,7 +219,7 @@ export const HomeView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openWhatsApp()}
-                  className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-[#25D366]/12 border border-[#25D366]/35 text-[#25D366] hover:bg-[#25D366]/20 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-[#25D366]/12 border border-[#25D366]/35 text-[#25D366] hover:bg-[#25D366]/20 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   title="WhatsApp directo"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -224,57 +229,8 @@ export const HomeView: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Centerpiece: Full-Width Panoramic 3D Yavi Media Official Logo Sculpture (NO backdrop-blur over WebGL) */}
-          <div className="relative w-full rounded-3xl border border-white/[0.09] bg-[#07070B]/70 overflow-hidden">
-            <div className="relative w-full h-[230px] sm:h-[310px] lg:h-[375px]">
-              <YaviLogo3DScene materialMode={logoMaterial} className="w-full h-full" />
-            </div>
-
-            {/* Interactive 3D Material / Texture Studio Bar (below canvas, never overlapping WebGL) */}
-            <div className="border-t border-white/[0.08] bg-[#0A0A0F] px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45 mr-1.5">
-                  {language === 'es' ? 'Textura 3D:' : '3D Texture:'}
-                </span>
-                {MATERIAL_OPTIONS.map((opt) => {
-                  const isActive = logoMaterial === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setLogoMaterial(opt.id)}
-                      aria-pressed={isActive}
-                      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                        isActive
-                          ? 'bg-[#F5F5F3] text-[#050507] shadow-sm'
-                          : 'bg-white/[0.04] border border-white/[0.1] text-white/75 hover:text-white hover:border-white/25'
-                      }`}
-                    >
-                      <span
-                        className="w-3 h-3 rounded-full border border-black/25 shrink-0"
-                        style={{ background: opt.swatch }}
-                        aria-hidden="true"
-                      />
-                      {getMaterialIcon(opt.id)}
-                      <span>{opt.label[language]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center gap-2 text-[11px] font-mono text-white/45 shrink-0">
-                <MousePointer2 className="w-3.5 h-3.5 text-[#00D2FF]" />
-                <span>
-                  {language === 'es'
-                    ? 'Arrastra para rotar · Clic para pulsar'
-                    : 'Drag to rotate · Click to pulse'}
-                </span>
-              </div>
-            </div>
-          </div>
-
           {/* Clean Architectural Trust Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-5 mt-5 border-t border-white/[0.07] text-xs text-white/55">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-7 mt-12 lg:mt-16 border-t border-white/[0.08] text-xs text-white/55">
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#00D2FF] shrink-0" />
               <span>
@@ -731,8 +687,8 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. MONUMENTAL FINAL CALL TO ACTION */}
-      <section className="py-24 lg:py-32 bg-[#050507] relative overflow-hidden">
+      {/* 8. MONUMENTAL CALL TO ACTION */}
+      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="w-20 h-[2px] yavi-spectrum-line mx-auto mb-6" aria-hidden="true" />
           <p className="text-[11px] font-mono uppercase tracking-[0.26em] text-white/50 mb-4">
@@ -766,6 +722,89 @@ export const HomeView: React.FC = () => {
               <span>{t('home.cta.btnForm')}</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. INTERACTIVE 3D OFFICIAL LOGO MATERIAL LAB (CLOSING MODULE) */}
+      <section className="py-20 lg:py-28 bg-[#07070B] relative overflow-hidden">
+        <div className="grid-lines absolute inset-0 pointer-events-none opacity-45" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="eyebrow mb-3">
+                <span className="w-6 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+                <span>
+                  {language === 'es' ? 'Laboratorio 3D Interactivo' : 'Interactive 3D Material Lab'}
+                </span>
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#F5F5F3] tracking-tight leading-[1.04]">
+                {language === 'es' ? (
+                  <>
+                    Nuestra identidad en <span className="yavi-spectrum-text">tiempo real.</span>
+                  </>
+                ) : (
+                  <>
+                    Our identity in <span className="yavi-spectrum-text">real time.</span>
+                  </>
+                )}
+              </h2>
+            </div>
+
+            <p className="text-sm sm:text-base text-white/55 max-w-md leading-relaxed">
+              {language === 'es'
+                ? 'Alterna entre seis acabados fotorrealistas y escenarios a juego. Arrastra la escultura para explorarla desde cualquier ángulo.'
+                : 'Switch between six photorealistic finishes and matching environments. Drag the sculpture to explore every angle.'}
+            </p>
+          </div>
+
+          {/* Full-Width Panoramic 3D Yavi Media Official Logo Sculpture (NO backdrop-blur over WebGL) */}
+          <div className="relative w-full rounded-3xl border border-white/[0.1] bg-[#07070B] overflow-hidden shadow-2xl">
+            <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[480px]">
+              <YaviLogo3DScene materialMode={logoMaterial} className="w-full h-full" />
+            </div>
+
+            {/* Interactive 3D Material / Texture Studio Bar (below canvas, never overlapping WebGL) */}
+            <div className="border-t border-white/[0.08] bg-[#0A0A0F] px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45 mr-1.5">
+                  {language === 'es' ? 'Textura 3D:' : '3D Texture:'}
+                </span>
+                {MATERIAL_OPTIONS.map((opt) => {
+                  const isActive = logoMaterial === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setLogoMaterial(opt.id)}
+                      aria-pressed={isActive}
+                      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? 'bg-[#F5F5F3] text-[#050507] shadow-sm'
+                          : 'bg-white/[0.04] border border-white/[0.1] text-white/75 hover:text-white hover:border-white/25'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 rounded-full border border-black/25 shrink-0"
+                        style={{ background: opt.swatch }}
+                        aria-hidden="true"
+                      />
+                      {getMaterialIcon(opt.id)}
+                      <span>{opt.label[language]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2 text-[11px] font-mono text-white/45 shrink-0">
+                <MousePointer2 className="w-3.5 h-3.5 text-[#00D2FF]" />
+                <span>
+                  {language === 'es'
+                    ? 'Arrastra para rotar · Clic para pulsar'
+                    : 'Drag to rotate · Click to pulse'}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

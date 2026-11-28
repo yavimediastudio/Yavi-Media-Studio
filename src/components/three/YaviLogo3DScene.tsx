@@ -45,14 +45,12 @@ function detectSoftwareWebGL(): { supported: boolean; isSoftware: boolean } {
 }
 
 /**
- * Builds a high-contrast cinema dark-studio softbox environment dome (Octane/Cycles style).
- * Crisp bright white & subtle chromatic strip softboxes against pitch black create luxury
- * automotive/jewelry specular reflections across chrome, 24K gold, crystal, and carbon bevels.
+ * Builds a high-contrast cinema studio softbox environment dome (Octane/Cycles style).
  */
 function buildStudioSoftboxEnv(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x030306);
+  envScene.background = new THREE.Color(0x040408);
 
   const disposableGeos: THREE.BufferGeometry[] = [];
   const disposableMats: THREE.Material[] = [];
@@ -76,18 +74,12 @@ function buildStudioSoftboxEnv(renderer: THREE.WebGLRenderer): THREE.WebGLRender
     disposableMats.push(mat);
   };
 
-  // Overhead razor-sharp main studio softbox strip
-  addSoftbox(18, 3.2, 0xffffff, 7.5, [0, 9.5, 2.5]);
-  // Diagonal front-left luxury key softbox (creates sweeping liquid highlights across chrome/gold)
-  addSoftbox(10, 4.5, 0xfff8ee, 5.2, [-9.5, 5.5, 7.5]);
-  // Front-right cool rim strip
-  addSoftbox(3.0, 12, 0xe8f4ff, 4.8, [10.5, 2.0, 6.5]);
-  // Rear-left cyan chromatic studio tube
-  addSoftbox(12, 1.4, 0x00d2ff, 4.2, [-8, -3.5, -8]);
-  // Rear-right warm coral-gold studio tube
-  addSoftbox(12, 1.4, 0xff7a33, 3.8, [8, -2.5, -8]);
-  // Subtle lower bounce strip so bottom chamfers never go completely black
-  addSoftbox(16, 4.0, 0x9aa4b8, 1.35, [0, -8.5, 5.0]);
+  addSoftbox(18, 3.4, 0xffffff, 7.8, [0, 9.5, 2.5]);
+  addSoftbox(10, 4.5, 0xfff8ee, 5.4, [-9.5, 5.5, 7.5]);
+  addSoftbox(3.2, 12, 0xe8f4ff, 5.0, [10.5, 2.0, 6.5]);
+  addSoftbox(12, 1.5, 0x00d2ff, 4.4, [-8, -3.5, -8]);
+  addSoftbox(12, 1.5, 0xff7a33, 4.0, [8, -2.5, -8]);
+  addSoftbox(16, 4.0, 0xa8b3c7, 1.5, [0, -8.5, 5.0]);
 
   const rt = pmrem.fromScene(envScene, 0.025);
   disposableGeos.forEach((g) => g.dispose());
@@ -96,11 +88,6 @@ function buildStudioSoftboxEnv(renderer: THREE.WebGLRenderer): THREE.WebGLRender
   return rt;
 }
 
-/**
- * Builds deep sculpted beveled geometry with box-aware (triplanar) UVs so wood grain,
- * molten lava veins, brushed metal scratches, and forged carbon wrap cleanly around
- * every 3D side wall and rounded bevel with ZERO UV smearing.
- */
 function buildSculptedLogoGeometry(
   shapeData: LogoVectorShape,
   emblemBounds: { minX: number; maxX: number; minY: number; maxY: number },
@@ -150,7 +137,7 @@ function buildSculptedLogoGeometry(
   const bounds = useEmblemGradientUV ? emblemBounds : globalBounds;
   const spanX = Math.max(0.001, bounds.maxX - bounds.minX);
   const spanY = Math.max(0.001, bounds.maxY - bounds.minY);
-  const tileScale = 0.48; // uniform real-world scale for side-wall textures
+  const tileScale = 0.48;
 
   for (let i = 0; i < posAttr.count; i++) {
     const x = posAttr.getX(i);
@@ -161,18 +148,14 @@ function buildSculptedLogoGeometry(
     const nz = Math.abs(normAttr.getZ(i));
 
     if (useEmblemGradientUV) {
-      // Emblem rainbow maps smoothly along logo diagonal while adding subtle Z depth shift on edges
       const u = (x - bounds.minX) / spanX;
       const v = (y - bounds.minY) / spanY + (1 - nz) * z * 0.15;
       uvAttr.setXY(i, u, v);
     } else if (nz >= nx && nz >= ny) {
-      // Front/back planar faces
       uvAttr.setXY(i, x * tileScale + 0.5, y * tileScale + 0.5);
     } else if (nx >= ny) {
-      // Left/right extruded side walls
       uvAttr.setXY(i, z * tileScale + 0.5, y * tileScale + 0.5);
     } else {
-      // Top/bottom extruded side walls
       uvAttr.setXY(i, x * tileScale + 0.5, z * tileScale + 0.5);
     }
   }
@@ -242,7 +225,7 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
     const initialH = container.clientHeight || 380;
     renderer.setSize(initialW, initialH);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.1;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = false;
     renderer.domElement.style.display = 'block';
@@ -250,31 +233,102 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
     renderer.domElement.style.height = '100%';
     container.appendChild(renderer.domElement);
 
-    // Photorealistic PBR texture pack (real macro photography + Sobel normal/roughness/emissive)
     const textures = createHyperTexturePack(renderer.capabilities.getMaxAnisotropy());
 
-    // Scene with deep obsidian studio darkroom background
+    // Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x06060a);
-    scene.fog = new THREE.FogExp2(0x06060a, 0.022);
+    scene.background = new THREE.Color(0x050508);
 
-    // Custom high-contrast Cinema Softbox HDR Environment
     const envRT = buildStudioSoftboxEnv(renderer);
     scene.environment = envRT.texture;
 
-    // Camera with automatic aspect fitting
+    // Camera
     const camera = new THREE.PerspectiveCamera(31, initialW / initialH, 0.1, 100);
-    const fitCameraToContainer = (w: number, h: number) => {
+
+    // =========================================================================
+    // CINEMA PARALLAX ENVIRONMENTAL BACKDROP SYSTEM (INSIDE 3D SCENE!)
+    // Allows optical crystal transmission to refract the real ice cave, and
+    // UnrealBloomPass to unify the lava cavern & glowing logo in one film frame!
+    // =========================================================================
+    const BACKDROP_Z = -4.6;
+    const backdropGeo = trackGeo(new THREE.PlaneGeometry(1, 1));
+
+    const prevBackdropMat = trackMat(
+      new THREE.MeshBasicMaterial({
+        map: textures.backdrops[materialModeRef.current],
+        color: 0xd8dce8,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        fog: false,
+      })
+    );
+    const prevBackdropMesh = new THREE.Mesh(backdropGeo, prevBackdropMat);
+    prevBackdropMesh.position.set(0, 0, BACKDROP_Z - 0.08);
+    prevBackdropMesh.renderOrder = -3;
+    scene.add(prevBackdropMesh);
+
+    const activeBackdropMat = trackMat(
+      new THREE.MeshBasicMaterial({
+        map: textures.backdrops[materialModeRef.current],
+        color: 0xd8dce8,
+        transparent: true,
+        opacity: 1,
+        depthWrite: false,
+        fog: false,
+      })
+    );
+    const activeBackdropMesh = new THREE.Mesh(backdropGeo, activeBackdropMat);
+    activeBackdropMesh.position.set(0, 0, BACKDROP_Z);
+    activeBackdropMesh.renderOrder = -2;
+    scene.add(activeBackdropMesh);
+
+    // Soft studio depth scrim between backdrop and logo so foreground 3D letters always pop cleanly
+    const scrimMat = trackMat(
+      new THREE.MeshBasicMaterial({
+        map: textures.vignetteMap,
+        transparent: true,
+        opacity: 0.72,
+        depthWrite: false,
+        fog: false,
+      })
+    );
+    const scrimMesh = new THREE.Mesh(backdropGeo, scrimMat);
+    scrimMesh.position.set(0, 0, BACKDROP_Z + 0.16);
+    scrimMesh.renderOrder = -1;
+    scene.add(scrimMesh);
+
+    // Compute exact camera distance & cover-fit backdrop scale for any aspect ratio (zero black bars!)
+    const fitCameraAndBackdrop = (w: number, h: number) => {
       const aspect = Math.max(0.5, w / Math.max(1, h));
       camera.aspect = aspect;
       const halfFovRad = THREE.MathUtils.degToRad(camera.fov * 0.5);
       const tanHalfFov = Math.tan(halfFovRad);
       const distForWidth = 7.1 / (2 * tanHalfFov * aspect);
       const distForHeight = 2.7 / (2 * tanHalfFov);
-      camera.position.set(0, 0.04, Math.max(distForWidth, distForHeight, 5.2));
+      const camZ = Math.max(distForWidth, distForHeight, 5.2);
+      camera.position.set(0, 0.04, camZ);
       camera.updateProjectionMatrix();
+
+      // Frustum size at BACKDROP_Z with 1.24x overscan for silky 3D parallax motion
+      const distToBg = camZ - BACKDROP_Z;
+      const visH = 2 * distToBg * tanHalfFov * 1.24;
+      const visW = visH * aspect;
+
+      // Preserve 16:9 image aspect cleanly with CSS-cover math
+      const imgAspect = 16 / 9;
+      let planeW = visW;
+      let planeH = visW / imgAspect;
+      if (planeH < visH) {
+        planeH = visH;
+        planeW = visH * imgAspect;
+      }
+
+      activeBackdropMesh.scale.set(planeW, planeH, 1);
+      prevBackdropMesh.scale.set(planeW, planeH, 1);
+      scrimMesh.scale.set(visW * 1.15, visH * 1.15, 1);
     };
-    fitCameraToContainer(initialW, initialH);
+    fitCameraAndBackdrop(initialW, initialH);
 
     // Post-processing: Selective Cinematic UnrealBloomPass on hardware WebGL
     let composer: EffectComposer | null = null;
@@ -286,55 +340,40 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
       composer.addPass(new RenderPass(scene, camera));
       bloomPass = new UnrealBloomPass(
         new THREE.Vector2(initialW, initialH),
-        0.24, // strength
-        0.55, // radius
-        0.88 // threshold (only ultra-bright speculars & molten lava glow!)
+        0.24,
+        0.55,
+        0.88
       );
       composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
     }
 
-    // Precision Studio Lighting Rig
-    const hemiLight = new THREE.HemisphereLight(0xf1f5ff, 0x0a0a12, 0.65);
+    // Precision Studio Lighting Rig (color-synced to each environment!)
+    const hemiLight = new THREE.HemisphereLight(0xf1f5ff, 0x0a0a12, 0.72);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.4);
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.5);
     keyLight.position.set(4.5, 6.0, 6.5);
     scene.add(keyLight);
 
-    const rimLeft = new THREE.PointLight(0x00d2ff, 6.0, 18, 1.4);
-    rimLeft.position.set(-4.6, 2.0, -2.0);
+    const rimLeft = new THREE.PointLight(0x00d2ff, 6.5, 18, 1.4);
+    rimLeft.position.set(-4.6, 2.0, -1.6);
     scene.add(rimLeft);
 
-    const rimRight = new THREE.PointLight(0xff3d68, 5.5, 18, 1.4);
-    rimRight.position.set(4.6, -1.5, -2.0);
+    const rimRight = new THREE.PointLight(0xff3d68, 6.0, 18, 1.4);
+    rimRight.position.set(4.6, -1.5, -1.6);
     scene.add(rimRight);
 
-    const underGlowLight = new THREE.PointLight(0x00d2ff, 2.2, 12, 1.6);
+    const underGlowLight = new THREE.PointLight(0x00d2ff, 2.4, 12, 1.6);
     underGlowLight.position.set(0, -2.1, 1.2);
     scene.add(underGlowLight);
 
-    const cursorLight = new THREE.PointLight(0xffffff, 4.2, 14, 1.5);
+    const cursorLight = new THREE.PointLight(0xffffff, 4.4, 14, 1.5);
     cursorLight.position.set(0, 0.4, 4.4);
     scene.add(cursorLight);
 
-    // Subtle dark reflective studio horizon floor pool (grounds the sculpture cinematically)
-    const floorGeo = trackGeo(new THREE.PlaneGeometry(24, 12));
-    const floorMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        color: 0x07070c,
-        metalness: 0.72,
-        roughness: 0.34,
-        envMapIntensity: 0.55,
-      })
-    );
-    const floorMesh = new THREE.Mesh(floorGeo, floorMat);
-    floorMesh.rotation.x = -Math.PI * 0.5;
-    floorMesh.position.set(0, -1.68, -0.5);
-    scene.add(floorMesh);
-
     // =========================================================================
-    // HYPERREALISTIC PBR MATERIAL LIBRARY (REAL MACRO PHOTOGRAPHY + SOBEL NORMALS)
+    // HYPERREALISTIC PBR MATERIAL LIBRARY
     // =========================================================================
     const materialLibrary: Record<
       LogoMaterialMode,
@@ -353,12 +392,12 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
             normalScale: new THREE.Vector2(0.42, 0.42),
             roughnessMap: textures.metal.roughnessMap,
             metalness: 0.94,
-            roughness: 0.85, // multiplied by roughnessMap (0.08..0.28)
+            roughness: 0.85,
             clearcoat: 1.0,
             clearcoatRoughness: 0.05,
             iridescence: 0.35,
             iridescenceIOR: 1.38,
-            envMapIntensity: 1.75,
+            envMapIntensity: 1.85,
           })
         ),
         letters: trackMat(
@@ -367,12 +406,12 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
             normalMap: textures.metal.normalMap,
             normalScale: new THREE.Vector2(0.55, 0.55),
             roughnessMap: textures.metal.roughnessMap,
-            color: 0xf4f6fb,
+            color: 0xf6f8fc,
             metalness: 1.0,
-            roughness: 0.82,
+            roughness: 0.8,
             clearcoat: 1.0,
             clearcoatRoughness: 0.04,
-            envMapIntensity: 2.0,
+            envMapIntensity: 2.1,
           })
         ),
       },
@@ -382,46 +421,46 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           new THREE.MeshPhysicalMaterial({
             map: textures.crystal.map,
             normalMap: textures.crystal.normalMap,
-            normalScale: new THREE.Vector2(0.75, 0.75),
+            normalScale: new THREE.Vector2(0.78, 0.78),
             roughnessMap: textures.crystal.roughnessMap,
-            color: 0xdcf5ff,
+            color: 0xdff6ff,
             metalness: 0.08,
-            roughness: 0.65,
-            transmission: isSoftware ? 0 : 0.78,
+            roughness: 0.62,
+            transmission: isSoftware ? 0 : 0.84,
             transparent: true,
             opacity: isSoftware ? 0.78 : 1.0,
-            ior: 1.58,
-            thickness: 0.9,
+            ior: 1.56,
+            thickness: 1.0,
             attenuationColor: new THREE.Color(0x00d2ff),
-            attenuationDistance: 1.8,
+            attenuationDistance: 1.9,
             iridescence: 1.0,
             iridescenceIOR: 1.45,
             clearcoat: 1.0,
-            clearcoatRoughness: 0.03,
-            envMapIntensity: 2.2,
+            clearcoatRoughness: 0.02,
+            envMapIntensity: 2.3,
           })
         ),
         letters: trackMat(
           new THREE.MeshPhysicalMaterial({
             map: textures.crystal.map,
             normalMap: textures.crystal.normalMap,
-            normalScale: new THREE.Vector2(0.65, 0.65),
+            normalScale: new THREE.Vector2(0.68, 0.68),
             roughnessMap: textures.crystal.roughnessMap,
-            color: 0xf2fbff,
+            color: 0xf4fcff,
             metalness: 0.06,
-            roughness: 0.55,
-            transmission: isSoftware ? 0 : 0.86,
+            roughness: 0.52,
+            transmission: isSoftware ? 0 : 0.88,
             transparent: true,
-            opacity: isSoftware ? 0.68 : 1.0,
-            ior: 1.54,
-            thickness: 0.75,
+            opacity: isSoftware ? 0.7 : 1.0,
+            ior: 1.52,
+            thickness: 0.85,
             attenuationColor: new THREE.Color(0x93c5fd),
-            attenuationDistance: 2.2,
-            iridescence: 0.9,
+            attenuationDistance: 2.3,
+            iridescence: 0.92,
             iridescenceIOR: 1.4,
             clearcoat: 1.0,
             clearcoatRoughness: 0.02,
-            envMapIntensity: 2.35,
+            envMapIntensity: 2.45,
           })
         ),
       },
@@ -449,7 +488,7 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
             roughnessMap: textures.lava.roughnessMap,
             emissiveMap: textures.lava.emissiveMap,
             emissive: 0xff5900,
-            emissiveIntensity: 2.55,
+            emissiveIntensity: 2.6,
             metalness: 0.14,
             roughness: 0.96,
             envMapIntensity: 0.5,
@@ -462,26 +501,26 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           new THREE.MeshPhysicalMaterial({
             map: textures.woodEmblemMap,
             normalMap: textures.wood.normalMap,
-            normalScale: new THREE.Vector2(1.15, 1.15),
+            normalScale: new THREE.Vector2(1.18, 1.18),
             roughnessMap: textures.wood.roughnessMap,
             metalness: 0.0,
-            roughness: 0.95, // multiplied by wood roughnessMap (pores matte, grain satin!)
-            clearcoat: 0.42,
+            roughness: 0.95,
+            clearcoat: 0.45,
             clearcoatRoughness: 0.22,
-            envMapIntensity: 0.95,
+            envMapIntensity: 1.05,
           })
         ),
         letters: trackMat(
           new THREE.MeshPhysicalMaterial({
             map: textures.wood.map,
             normalMap: textures.wood.normalMap,
-            normalScale: new THREE.Vector2(1.1, 1.1),
+            normalScale: new THREE.Vector2(1.12, 1.12),
             roughnessMap: textures.wood.roughnessMap,
             metalness: 0.0,
             roughness: 0.98,
-            clearcoat: 0.28,
+            clearcoat: 0.3,
             clearcoatRoughness: 0.28,
-            envMapIntensity: 0.85,
+            envMapIntensity: 0.95,
           })
         ),
       },
@@ -496,9 +535,9 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
             color: 0xffd56b,
             metalness: 1.0,
             roughness: 0.82,
-            clearcoat: 0.75,
-            clearcoatRoughness: 0.09,
-            envMapIntensity: 1.95,
+            clearcoat: 0.78,
+            clearcoatRoughness: 0.08,
+            envMapIntensity: 2.05,
           })
         ),
         letters: trackMat(
@@ -510,9 +549,9 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
             color: 0xf4c55c,
             metalness: 0.98,
             roughness: 0.88,
-            clearcoat: 0.55,
-            clearcoatRoughness: 0.14,
-            envMapIntensity: 1.8,
+            clearcoat: 0.58,
+            clearcoatRoughness: 0.13,
+            envMapIntensity: 1.9,
           })
         ),
       },
@@ -532,7 +571,7 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
             clearcoat: 1.0,
             clearcoatRoughness: 0.04,
             iridescence: 1.0,
-            envMapIntensity: 1.6,
+            envMapIntensity: 1.7,
           })
         ),
         letters: trackMat(
@@ -543,21 +582,21 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
             roughnessMap: textures.carbon.roughnessMap,
             color: 0xd0d6e5,
             emissive: 0x0066aa,
-            emissiveIntensity: 0.28,
-            metalness: 0.78,
-            roughness: 0.85,
+            emissiveIntensity: 0.3,
+            metalness: 0.8,
+            roughness: 0.84,
             clearcoat: 1.0,
-            clearcoatRoughness: 0.06,
-            iridescence: 0.65,
+            clearcoatRoughness: 0.05,
+            iridescence: 0.68,
             iridescenceIOR: 1.45,
-            envMapIntensity: 1.75,
+            envMapIntensity: 1.85,
           })
         ),
       },
     };
 
     // =========================================================================
-    // BUILD COMPLETE EXTRUDED 3D YAVI MEDIA LOGO (DUAL UV GEOMETRIES FOR EMBLEM)
+    // BUILD COMPLETE EXTRUDED 3D YAVI MEDIA LOGO
     // =========================================================================
     const logoRoot = new THREE.Group();
     scene.add(logoRoot);
@@ -620,10 +659,10 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
     });
 
     // =========================================================================
-    // INSTANCED AMBIENT PARTICLES (EMBERS / CRYSTAL DUST / GOLD SPARKS)
+    // INSTANCED AMBIENT PARTICLES
     // =========================================================================
-    const MOTE_COUNT = isSoftware ? 40 : 85;
-    const moteGeo = trackGeo(new THREE.OctahedronGeometry(0.024, 0));
+    const MOTE_COUNT = isSoftware ? 38 : 80;
+    const moteGeo = trackGeo(new THREE.OctahedronGeometry(0.022, 0));
     const moteMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: 0xffffff,
@@ -644,15 +683,18 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
       moteData.push({
         x: (Math.random() - 0.5) * 8.4,
         y: (Math.random() - 0.5) * 3.4,
-        z: (Math.random() - 0.5) * 2.8 - 0.6,
+        z: (Math.random() - 0.5) * 2.6 - 0.4,
         speed: 0.24 + Math.random() * 0.56,
         phase: Math.random() * Math.PI * 2,
-        scale: 0.45 + Math.random() * 1.05,
+        scale: 0.45 + Math.random() * 1.0,
       });
     }
     scene.add(motesMesh);
 
-    // Live Material, Geometry UV, Bloom & Lighting Re-tuner
+    // Crossfade progress between environments (0 -> 1)
+    let bgTransition = 1.0;
+
+    // Live Material, Backdrop Crossfade, Bloom & Lighting Re-tuner
     const applyMaterialMode = (mode: LogoMaterialMode) => {
       const matSet = materialLibrary[mode];
       logoPieces.forEach((piece) => {
@@ -665,7 +707,22 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
         }
       });
 
+      // Trigger smooth cinema crossfade to the matching environmental backdrop!
+      const nextTex = textures.backdrops[mode];
+      if (activeBackdropMat.map !== nextTex) {
+        prevBackdropMat.map = activeBackdropMat.map;
+        prevBackdropMat.opacity = activeBackdropMat.opacity;
+        prevBackdropMat.needsUpdate = true;
+
+        activeBackdropMat.map = nextTex;
+        activeBackdropMat.opacity = 0;
+        activeBackdropMat.needsUpdate = true;
+        bgTransition = 0;
+      }
+
       if (mode === 'fire') {
+        activeBackdropMat.color.setHex(0xe8d0c4);
+        scrimMat.opacity = 0.62;
         rimLeft.color.setHex(0xff5500);
         rimLeft.intensity = 9.0;
         rimRight.color.setHex(0xffae00);
@@ -674,11 +731,11 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
         underGlowLight.intensity = 6.5;
         cursorLight.color.setHex(0xffaa33);
         keyLight.color.setHex(0xffd7b0);
-        keyLight.intensity = 1.65;
+        keyLight.intensity = 1.75;
         if (bloomPass) {
-          bloomPass.strength = 0.68;
-          bloomPass.radius = 0.65;
-          bloomPass.threshold = 0.52;
+          bloomPass.strength = 0.58;
+          bloomPass.radius = 0.62;
+          bloomPass.threshold = 0.62;
         }
         moteMat.emissive.setHex(0xff5a00);
         moteMat.emissiveIntensity = 2.4;
@@ -687,15 +744,17 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           motesMesh.setColorAt(i, tempColor);
         }
       } else if (mode === 'wood') {
+        activeBackdropMat.color.setHex(0xd6c8ba);
+        scrimMat.opacity = 0.56;
         rimLeft.color.setHex(0xffe0b2);
-        rimLeft.intensity = 5.0;
+        rimLeft.intensity = 5.4;
         rimRight.color.setHex(0xd49b54);
-        rimRight.intensity = 4.2;
+        rimRight.intensity = 4.6;
         underGlowLight.color.setHex(0x8c5327);
-        underGlowLight.intensity = 1.6;
+        underGlowLight.intensity = 1.8;
         cursorLight.color.setHex(0xfff4e0);
         keyLight.color.setHex(0xfff5e4);
-        keyLight.intensity = 3.1;
+        keyLight.intensity = 3.2;
         if (bloomPass) {
           bloomPass.strength = 0.08;
           bloomPass.radius = 0.35;
@@ -708,19 +767,21 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           motesMesh.setColorAt(i, tempColor);
         }
       } else if (mode === 'gold') {
+        activeBackdropMat.color.setHex(0xdcd0be);
+        scrimMat.opacity = 0.62;
         rimLeft.color.setHex(0xffd166);
-        rimLeft.intensity = 6.5;
+        rimLeft.intensity = 6.8;
         rimRight.color.setHex(0xffa62b);
-        rimRight.intensity = 5.5;
+        rimRight.intensity = 5.8;
         underGlowLight.color.setHex(0xffcb47);
-        underGlowLight.intensity = 2.8;
+        underGlowLight.intensity = 3.0;
         cursorLight.color.setHex(0xfff7d6);
         keyLight.color.setHex(0xfff8e6);
-        keyLight.intensity = 2.6;
+        keyLight.intensity = 2.7;
         if (bloomPass) {
-          bloomPass.strength = 0.32;
-          bloomPass.radius = 0.52;
-          bloomPass.threshold = 0.82;
+          bloomPass.strength = 0.28;
+          bloomPass.radius = 0.5;
+          bloomPass.threshold = 0.85;
         }
         moteMat.emissive.setHex(0xe0a82e);
         moteMat.emissiveIntensity = 1.1;
@@ -729,19 +790,21 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           motesMesh.setColorAt(i, tempColor);
         }
       } else if (mode === 'crystal') {
+        activeBackdropMat.color.setHex(0xd2e6f5);
+        scrimMat.opacity = 0.52;
         rimLeft.color.setHex(0x00e5ff);
-        rimLeft.intensity = 8.0;
+        rimLeft.intensity = 8.2;
         rimRight.color.setHex(0xd946ef);
         rimRight.intensity = 7.0;
         underGlowLight.color.setHex(0x38bdf8);
-        underGlowLight.intensity = 3.5;
+        underGlowLight.intensity = 3.8;
         cursorLight.color.setHex(0xe8f9ff);
         keyLight.color.setHex(0xffffff);
-        keyLight.intensity = 2.75;
+        keyLight.intensity = 2.85;
         if (bloomPass) {
-          bloomPass.strength = 0.38;
-          bloomPass.radius = 0.58;
-          bloomPass.threshold = 0.82;
+          bloomPass.strength = 0.34;
+          bloomPass.radius = 0.56;
+          bloomPass.threshold = 0.85;
         }
         moteMat.emissive.setHex(0x38bdf8);
         moteMat.emissiveIntensity = 1.0;
@@ -750,6 +813,8 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           motesMesh.setColorAt(i, tempColor);
         }
       } else if (mode === 'neon') {
+        activeBackdropMat.color.setHex(0xc8d2e6);
+        scrimMat.opacity = 0.58;
         rimLeft.color.setHex(0x00d2ff);
         rimLeft.intensity = 8.5;
         rimRight.color.setHex(0xff3d68);
@@ -758,11 +823,11 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
         underGlowLight.intensity = 4.2;
         cursorLight.color.setHex(0xd946ef);
         keyLight.color.setHex(0xe0f2fe);
-        keyLight.intensity = 2.1;
+        keyLight.intensity = 2.2;
         if (bloomPass) {
-          bloomPass.strength = 0.56;
-          bloomPass.radius = 0.62;
-          bloomPass.threshold = 0.58;
+          bloomPass.strength = 0.48;
+          bloomPass.radius = 0.58;
+          bloomPass.threshold = 0.66;
         }
         moteMat.emissive.setHex(0x00d2ff);
         moteMat.emissiveIntensity = 1.8;
@@ -772,19 +837,21 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
         }
       } else {
         // chrome
+        activeBackdropMat.color.setHex(0xd0d8e6);
+        scrimMat.opacity = 0.6;
         rimLeft.color.setHex(0x00d2ff);
-        rimLeft.intensity = 6.2;
+        rimLeft.intensity = 6.5;
         rimRight.color.setHex(0xff3d68);
-        rimRight.intensity = 5.5;
+        rimRight.intensity = 5.8;
         underGlowLight.color.setHex(0x38bdf8);
-        underGlowLight.intensity = 2.4;
+        underGlowLight.intensity = 2.6;
         cursorLight.color.setHex(0xffffff);
         keyLight.color.setHex(0xfff8f0);
-        keyLight.intensity = 2.45;
+        keyLight.intensity = 2.55;
         if (bloomPass) {
-          bloomPass.strength = 0.26;
+          bloomPass.strength = 0.24;
           bloomPass.radius = 0.48;
-          bloomPass.threshold = 0.86;
+          bloomPass.threshold = 0.88;
         }
         moteMat.emissive.setHex(0x44445a);
         moteMat.emissiveIntensity = 0.7;
@@ -803,7 +870,7 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
     applyMaterialMode(materialModeRef.current);
 
     // =========================================================================
-    // INTERACTION: CURSOR TILT + DRAG ORBIT + CLICK WAVE
+    // INTERACTION: CURSOR TILT + DRAG ORBIT + CLICK WAVE + 3D PARALLAX BACKDROP
     // =========================================================================
     const pointerTarget = { x: 0, y: 0 };
     const pointerSmooth = { x: 0, y: 0 };
@@ -853,14 +920,10 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
       if (!entry) return;
       const w = Math.max(1, entry.contentRect.width);
       const h = Math.max(1, entry.contentRect.height);
-      fitCameraToContainer(w, h);
+      fitCameraAndBackdrop(w, h);
       renderer.setSize(w, h);
-      if (composer) {
-        composer.setSize(w, h);
-      }
-      if (bloomPass) {
-        bloomPass.setSize(w, h);
-      }
+      if (composer) composer.setSize(w, h);
+      if (bloomPass) bloomPass.setSize(w, h);
     });
     resizeObserver.observe(container);
 
@@ -876,7 +939,7 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
     // =========================================================================
-    // ANIMATION LOOP (with Software WebGL fenceSync pacing)
+    // ANIMATION LOOP
     // =========================================================================
     let rafId = 0;
     let timerId = 0;
@@ -940,8 +1003,24 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           dragOffsetX = THREE.MathUtils.damp(dragOffsetX, 0, 3.8, dt);
         }
 
+        // Smooth environmental backdrop crossfade
+        if (bgTransition < 1.0) {
+          bgTransition = Math.min(1.0, bgTransition + dt * 2.6);
+          const eased = bgTransition * bgTransition * (3 - 2 * bgTransition);
+          activeBackdropMat.opacity = eased;
+          prevBackdropMat.opacity = 1 - eased;
+        }
+
         pointerSmooth.x = THREE.MathUtils.damp(pointerSmooth.x, pointerTarget.x, 4.5, dt);
         pointerSmooth.y = THREE.MathUtils.damp(pointerSmooth.y, pointerTarget.y, 4.5, dt);
+
+        // True 3D camera-like parallax on the backdrop plane (opposite cursor direction)
+        const bgShiftX = -pointerSmooth.x * 0.42 - dragOffsetY * 0.5;
+        const bgShiftY = -pointerSmooth.y * 0.22 + dragOffsetX * 0.25;
+        activeBackdropMesh.position.x = bgShiftX;
+        activeBackdropMesh.position.y = bgShiftY;
+        prevBackdropMesh.position.x = bgShiftX;
+        prevBackdropMesh.position.y = bgShiftY;
 
         const targetRotY = pointerSmooth.x * 0.34 + dragOffsetY + Math.sin(elapsed * 0.55) * 0.08;
         const targetRotX = -pointerSmooth.y * 0.22 + dragOffsetX + Math.cos(elapsed * 0.42) * 0.045;
@@ -949,7 +1028,6 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
         logoRoot.rotation.x = THREE.MathUtils.damp(logoRoot.rotation.x, targetRotX, 5.0, dt);
         logoRoot.position.y = Math.sin(elapsed * 0.9) * 0.05;
 
-        // Kinetic cascade on the 5 emblem bars & gentle wave across letters
         for (let i = 0; i < logoPieces.length; i++) {
           const piece = logoPieces[i];
           if (piece.role === 'emblem_bar') {
@@ -965,7 +1043,6 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           }
         }
 
-        // Fire mode: living magma pulse + subtle slow molten creep + realistic flame flicker
         if (materialModeRef.current === 'fire') {
           const driftY = -(elapsed * 0.045) % 1;
           textures.lava.map.offset.y = driftY;
@@ -980,7 +1057,6 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
           underGlowLight.intensity = 6.2 * flicker;
         }
 
-        // Ambient particles
         const isFire = materialModeRef.current === 'fire';
         for (let i = 0; i < MOTE_COUNT; i++) {
           const m = moteData[i];
@@ -1004,7 +1080,7 @@ export const YaviLogo3DScene: React.FC<YaviLogo3DSceneProps> = ({
 
         cursorLight.position.x = pointerSmooth.x * 5.0;
         cursorLight.position.y = pointerSmooth.y * 2.5;
-        cursorLight.intensity = 4.2 + pulseEnergy * 2.8;
+        cursorLight.intensity = 4.4 + pulseEnergy * 2.8;
 
         if (composer) {
           composer.render();
