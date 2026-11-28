@@ -29,6 +29,7 @@ export interface PortfolioItem {
   studioRole: { es: string; en: string };
   servicesDone: { es: string[]; en: string[] };
   image: string;
+  imageAlt?: { es: string; en: string };
   year: string;
   client?: string;
   deliverables?: { es: string[]; en: string[] };
@@ -36,7 +37,12 @@ export interface PortfolioItem {
   pdfUrl?: string;
   pdfLabel?: { es: string; en: string };
   pdfFilename?: string;
-  documentPages?: { number: number; src: string; label: { es: string; en: string } }[];
+  documentPages?: {
+    number: number;
+    src: string;
+    label: { es: string; en: string };
+    alt?: { es: string; en: string };
+  }[];
   gallery?: { type: string; src: string; alt_es?: string; alt_en?: string }[];
   tools?: string[];
   externalUrl?: string;

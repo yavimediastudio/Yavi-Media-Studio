@@ -1,11 +1,16 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { updateDocumentHead } from '../../utils/seo';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { PORTFOLIO_DATA, getPortfolioImageAlt } from '../../data/portfolioData';
 import { PortfolioItem, PortfolioCategory } from '../../types';
 import { ProjectModal } from '../common/ProjectModal';
 import { SpotlightCard } from '../common/SpotlightCard';
-import { ArrowRight, ArrowUpRight, Search, SlidersHorizontal, X, RotateCcw } from 'lucide-react';
+import { PortfolioConsultCta } from '../common/PortfolioConsultCta';
+import {
+  PortfolioCategoryFilter,
+  PortfolioEmptyCategoryCard,
+} from '../common/PortfolioCategoryFilter';
+import { ArrowUpRight, Search, SlidersHorizontal, X, RotateCcw } from 'lucide-react';
 
 type SortOption = 'featured' | 'newest' | 'alpha';
 
@@ -27,16 +32,6 @@ export const PortfolioView: React.FC = () => {
       : t('seo.portfolio.description');
     updateDocumentHead(title, description);
   }, [language, selectedProject, t]);
-
-  const categoryFilters: { id: PortfolioCategory; labelKey: string }[] = [
-    { id: 'all', labelKey: 'portfolio.filter.all' },
-    { id: 'visual_identity', labelKey: 'portfolio.filter.branding' },
-    { id: 'graphic_design', labelKey: 'portfolio.filter.graphic' },
-    { id: 'social_media', labelKey: 'portfolio.filter.social' },
-    { id: 'web_design', labelKey: 'portfolio.filter.web' },
-    { id: 'illustration', labelKey: 'portfolio.filter.illustration' },
-    { id: 'audiovisual', labelKey: 'portfolio.filter.audiovisual' },
-  ];
 
   const filteredProjects = useMemo(() => {
     return PORTFOLIO_DATA.filter((project) => {
@@ -107,30 +102,14 @@ export const PortfolioView: React.FC = () => {
 
       {/* 2. Gallery Controls & Asymmetric Grid */}
       <section className="container-site py-16 md:py-24">
-        {/* Clean Editorial Category Filters */}
-        <div
-          className="mb-8 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
-          role="tablist"
-        >
-          {categoryFilters.map((cat) => {
-            const isActive = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveCategory(cat.id)}
-                aria-pressed={isActive}
-                className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-[#F5F5F3] text-[#050507]'
-                    : 'bg-white/[0.03] border border-white/[0.1] text-white/65 hover:text-white hover:border-white/25'
-                }`}
-              >
-                {t(cat.labelKey)}
-              </button>
-            );
-          })}
-        </div>
+        {/* Interactive Editorial Category Filter Bar with Live Counts */}
+        <PortfolioCategoryFilter
+          activeCategory={activeCategory}
+          onSelectCategory={setActiveCategory}
+          projects={PORTFOLIO_DATA}
+          language={language}
+          className="mb-8"
+        />
 
         {/* Search, Sort and Results feedback bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-12 pb-6 border-b border-white/[0.08]">
@@ -202,11 +181,29 @@ export const PortfolioView: React.FC = () => {
 
         {/* Asymmetric Editorial Gallery */}
         {sortedProjects.length === 0 ? (
-          <p className="max-w-xl rounded-2xl border border-dashed border-white/15 p-10 text-white/60">
-            {language === 'es'
-              ? 'No encontramos proyectos con esos criterios. Prueba otra categoría o restablece los filtros.'
-              : 'No projects matched those filters. Try another category or reset your search.'}
-          </p>
+          searchQuery.trim() === '' && activeCategory !== 'all' ? (
+            <PortfolioEmptyCategoryCard
+              category={activeCategory}
+              language={language}
+              onReset={handleResetFilters}
+              onRequestSamples={(categoryLabel) => {
+                sessionStorage.setItem(
+                  'yavi_quote_ref',
+                  language === 'es'
+                    ? `Muestras y cotización de ${categoryLabel}`
+                    : `Samples & quote for ${categoryLabel}`
+                );
+                setCurrentPage('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          ) : (
+            <p className="max-w-xl rounded-2xl border border-dashed border-white/15 p-10 text-white/60">
+              {language === 'es'
+                ? 'No encontramos proyectos con esos criterios. Prueba otra categoría o restablece los filtros.'
+                : 'No projects matched those filters. Try another category or reset your search.'}
+            </p>
+          )
         ) : (
           <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {sortedProjects.map((project, idx) => {
@@ -229,8 +226,9 @@ export const PortfolioView: React.FC = () => {
                   >
                     <img
                       src={project.image}
-                      alt={project.title}
-                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      alt={getPortfolioImageAlt(project, language)}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       referrerPolicy="no-referrer"
                     />
@@ -309,32 +307,20 @@ export const PortfolioView: React.FC = () => {
         )}
       </section>
 
-      {/* 3. High-Contrast Editorial CTA Banner */}
-      <section className="container-site py-20 border-t border-white/[0.08]">
-        <div className="relative overflow-hidden rounded-3xl bg-[#F5F5F3] px-8 py-16 text-[#050507] md:px-16">
-          <div
-            className="absolute -right-20 -top-20 h-72 w-72 rounded-full border-[26px] border-[#050507]/10 pointer-events-none"
-            aria-hidden="true"
-          />
-          <div className="w-16 h-[3px] yavi-spectrum-line mb-6" aria-hidden="true" />
-          <h2 className="relative max-w-2xl text-3xl font-extrabold md:text-5xl font-display tracking-tight leading-[1.04]">
-            {language === 'es' ? '¿Quieres un proyecto con este nivel?' : 'Want work at this level?'}
-          </h2>
-          <p className="relative mt-4 text-sm md:text-base text-[#050507]/70 max-w-xl leading-relaxed">
-            {language === 'es'
-              ? 'Hablemos de tus objetivos y transformemos la comunicación visual de tu marca con dirección creativa real.'
-              : 'Let’s talk about your goals and elevate your visual communication with real creative direction.'}
-          </p>
-          <button
-            type="button"
-            onClick={() => setCurrentPage('contact')}
-            className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-[#050507] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[#F5F5F3] transition-transform hover:-translate-y-0.5 cursor-pointer"
-          >
-            <span>{language === 'es' ? 'Solicitar cotización' : 'Request a custom quote'}</span>
-            <ArrowRight size={15} />
-          </button>
-        </div>
-      </section>
+      {/* 3. Monumental Consultation Call-to-Action */}
+      <PortfolioConsultCta
+        language={language}
+        onBookConsultation={() => {
+          sessionStorage.setItem(
+            'yavi_quote_ref',
+            language === 'es'
+              ? 'Agendar consultoría creativa (desde Portafolio)'
+              : 'Book a creative consultation (from Portfolio)'
+          );
+          setCurrentPage('contact');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
 
       {/* Interactive Project Detail Modal (preserves 8-page Buffalo Grill viewer) */}
       <ProjectModal

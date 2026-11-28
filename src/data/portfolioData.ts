@@ -36,6 +36,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/buffalo-menu-2025/cover.jpg',
+    imageAlt: {
+      es: 'Composición editorial del Menú Digital 2025 de Buffalo Grill en Barranquilla con portada de marca y páginas interiores de hamburguesas, brasas y margaritería — Diseño por Yavi Media Studio',
+      en: 'Editorial showcase of the 2025 Buffalo Grill Barranquilla digital menu featuring the brand cover and interior spreads for burgers, grill, and margaritería — Designed by Yavi Media Studio',
+    },
     pdfUrl: '/assets/aistudio/MEN__DIGITAL_ABRIL_2025_BARRANQUILLA_6eae9287.pdf',
     pdfLabel: {
       es: 'Descargar Menú en PDF',
@@ -47,41 +51,73 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
         number: 1,
         src: '/assets/portfolio/buffalo-menu-2025/page-01.jpg',
         label: { es: 'Portada de marca', en: 'Brand Cover' },
+        alt: {
+          es: 'Página 1 del Menú Digital Buffalo Grill 2025: portada tipográfica principal de marca diseñada por Yavi Media Studio',
+          en: 'Page 1 of Buffalo Grill 2025 Digital Menu: primary typographic brand cover designed by Yavi Media Studio',
+        },
       },
       {
         number: 2,
         src: '/assets/portfolio/buffalo-menu-2025/page-02.jpg',
         label: { es: 'Margaritería', en: 'Margaritería' },
+        alt: {
+          es: 'Página 2 del Menú Digital Buffalo Grill 2025: sección Margaritería con fotografía de coctelería y jerarquía de precios',
+          en: 'Page 2 of Buffalo Grill 2025 Digital Menu: Margaritería section featuring cocktail photography and clear pricing hierarchy',
+        },
       },
       {
         number: 3,
         src: '/assets/portfolio/buffalo-menu-2025/page-03.jpg',
         label: { es: 'The Burgers & Sandwiches', en: 'The Burgers & Sandwiches' },
+        alt: {
+          es: 'Página 3 del Menú Digital Buffalo Grill 2025: carta de hamburguesas artesanales The Burgers y sándwiches con fotografía gastronómica',
+          en: 'Page 3 of Buffalo Grill 2025 Digital Menu: The Burgers and sandwiches layout with appetizing food photography',
+        },
       },
       {
         number: 4,
         src: '/assets/portfolio/buffalo-menu-2025/page-04.jpg',
         label: { es: 'Entradas, Salads, Brasas & Lunch', en: 'Starters, Salads, Grill & Lunch' },
+        alt: {
+          es: 'Página 4 del Menú Digital Buffalo Grill 2025: entradas, ensaladas, cortes a la brasa y opciones de almuerzo',
+          en: 'Page 4 of Buffalo Grill 2025 Digital Menu: starters, salads, flame-grilled cuts, and lunch options',
+        },
       },
       {
         number: 5,
         src: '/assets/portfolio/buffalo-menu-2025/page-05.jpg',
         label: { es: 'Oh My Ribs!, House Specials & Bandejas', en: 'Oh My Ribs!, House Specials & Platters' },
+        alt: {
+          es: 'Página 5 del Menú Digital Buffalo Grill 2025: costillas Oh My Ribs!, especialidades de la casa y bandejas para compartir',
+          en: 'Page 5 of Buffalo Grill 2025 Digital Menu: Oh My Ribs!, house specials, and shareable platters spread',
+        },
       },
       {
         number: 6,
         src: '/assets/portfolio/buffalo-menu-2025/page-06.jpg',
         label: { es: 'Típicos, Pastas, Kids & Postres', en: 'Classics, Pastas, Kids & Desserts' },
+        alt: {
+          es: 'Página 6 del Menú Digital Buffalo Grill 2025: platos típicos colombianos, pastas, menú infantil Kids y postres',
+          en: 'Page 6 of Buffalo Grill 2025 Digital Menu: Colombian classics, pastas, Kids Favorites, and desserts layout',
+        },
       },
       {
         number: 7,
         src: '/assets/portfolio/buffalo-menu-2025/page-07.jpg',
         label: { es: 'Cervezas, Tragos, Vinos & Sodas', en: 'Beers, Spirits, Wines & Sodas' },
+        alt: {
+          es: 'Página 7 del Menú Digital Buffalo Grill 2025: carta de cervezas, licores, vinos y sodas italianas',
+          en: 'Page 7 of Buffalo Grill 2025 Digital Menu: beers, spirits, wines, and sodas beverage menu',
+        },
       },
       {
         number: 8,
         src: '/assets/portfolio/buffalo-menu-2025/page-08.jpg',
         label: { es: 'Cocteles, Jugos, Bebidas & Cafés', en: 'Cocktails, Juices, Drinks & Coffee' },
+        alt: {
+          es: 'Página 8 del Menú Digital Buffalo Grill 2025: coctelería de autor, jugos naturales, bebidas refrescantes y cafés',
+          en: 'Page 8 of Buffalo Grill 2025 Digital Menu: signature cocktails, fresh juices, soft drinks, and coffee section',
+        },
       },
     ],
     year: '2025',
@@ -139,6 +175,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/aistudio/Tablero_de_campa_a_Entre_Barriles_d1d73939.png',
+    imageAlt: {
+      es: 'Tablero de identidad visual y campaña Entre Barriles para maridaje de Jack Daniel’s, Certified Angus Beef y Buffalo Grill con logotipo, paleta y aplicaciones de mesa — Yavi Media Studio',
+      en: 'Entre Barriles visual identity and campaign board for Jack Daniel’s, Certified Angus Beef, and Buffalo Grill pairing featuring logotype, palette, and tabletop print collateral — Yavi Media Studio',
+    },
     year: '2025',
     tools: ['Illustrator', 'Photoshop', 'Branding', 'Dirección de arte'],
     deliverables: {
@@ -199,6 +239,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/aistudio/Campa_a_Chonchi_Crunchy__Branding_y_Sabor_9b50214a.png',
+    imageAlt: {
+      es: 'Campaña publicitaria Chonchi Crunchy Día del Padre 2025 para Buffalo Grill: logotipo, ilustración de producto, diseño de empaque y piezas digitales — Yavi Media Studio',
+      en: 'Chonchi Crunchy Father’s Day 2025 advertising campaign for Buffalo Grill: brand mark, product illustration, custom packaging, and paid social assets — Yavi Media Studio',
+    },
     year: '2025',
     tools: ['Illustrator', 'Photoshop', 'Dirección de arte', 'Packaging', 'Branding'],
     deliverables: {
@@ -261,6 +305,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/chocolate-whisky-bar-cover.png',
+    imageAlt: {
+      es: 'Ilustración digital arquitectónica de fachada 1920 Chocolate Shop para Chocolate Whisky Bar con frascos, molduras vintage y aplicación comercial real — Yavi Media Studio',
+      en: 'Digital architectural facade illustration of 1920 Chocolate Shop for Chocolate Whisky Bar featuring vintage jars, gilded moldings, and real storefront installation — Yavi Media Studio',
+    },
     gallery: [
       {
         type: 'image',
@@ -327,6 +375,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/grupo-trg-portada.jpg',
+    imageAlt: {
+      es: 'Portada del manual de identidad corporativa y diseño de logotipo para Grupo TRG con retícula constructiva y sistema cromático institucional — Yavi Media Studio',
+      en: 'Corporate brand identity manual cover and logotype system designed for Grupo TRG with geometric grid and institutional palette — Yavi Media Studio',
+    },
     pdfUrl: 'https://javierescobar.lovable.app/__l5e/assets-v1/ff6b9584-ec80-479d-996c-c62604210b94/grupo-trg-manual-de-marca.pdf',
     year: '2025',
     deliverables: {
@@ -373,6 +425,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/buffalo-grill-buckets.png',
+    imageAlt: {
+      es: 'Diseño de empaque cilíndrico y etiquetas promocionales para los buckets gastronómicos de Buffalo Grill — Dirección gráfica por Yavi Media Studio',
+      en: 'Cylindrical packaging design and wraparound promotional labels for Buffalo Grill restaurant buckets — Graphic direction by Yavi Media Studio',
+    },
     year: '2025',
     deliverables: {
       es: ['Planos mecánicos con líneas de troquel', 'Archivos listos para imprenta en CMYK', 'Mockups 3D hiperrealistas de presentación'],
@@ -418,6 +474,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/infinitek-madres-cover-hd.jpg',
+    imageAlt: {
+      es: 'Ilustración botánica floral de lujo y diseño de caja conmemorativa Día de las Madres para cosmética Infinitek Paris — Yavi Media Studio',
+      en: 'Luxury botanical floral illustration and commemorative Mother’s Day rigid packaging box for Infinitek Paris cosmetics — Yavi Media Studio',
+    },
     gallery: [
       {
         type: 'image',
@@ -471,6 +531,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/infinitek-campana-cover.jpg',
+    imageAlt: {
+      es: 'Aplicaciones comerciales de la campaña Madres de Infinitek Paris incluyendo kit Amor&Vida, gift card con acabados especiales y piezas para redes sociales — Yavi Media Studio',
+      en: 'Infinitek Paris Mother’s Day commercial campaign collateral featuring the Amor&Vida gift kit, foil gift card, and social media visuals — Yavi Media Studio',
+    },
     gallery: [
       {
         type: 'image',
@@ -524,6 +588,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/desgranado-cover.jpg',
+    imageAlt: {
+      es: 'Identidad de campaña y piezas impresas Desgranado Buffalo para Buffalo Grill: tropezones de mesa, flyers y etiquetas para domicilios — Yavi Media Studio',
+      en: 'Desgranado Buffalo promotional campaign identity and printed restaurant POP for Buffalo Grill including table tents, flyers, and delivery stickers — Yavi Media Studio',
+    },
     gallery: [
       {
         type: 'image',
@@ -577,6 +645,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/varadero-cata-ron.png',
+    imageAlt: {
+      es: 'Campaña visual para redes sociales Cata de Ron de Varadero con logotipo de evento, paleta nocturna y fotografía conceptual dirigida con IA — Yavi Media Studio',
+      en: 'Varadero Rum Tasting social media campaign featuring custom event logotype, warm nocturnal palette, and AI-directed conceptual photography — Yavi Media Studio',
+    },
     year: '2025',
     tools: ['IA generativa', 'Photoshop', 'Illustrator'],
     deliverables: {
@@ -623,6 +695,10 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       ],
     },
     image: '/assets/portfolio/buffalo-sabor-barranquilla-2026.png',
+    imageAlt: {
+      es: 'Diseño gráfico y arquitectónico del stand Buffalo Grill 25 Años para la feria Sabor Barranquilla 2026 con menú en gran formato y material promocional — Yavi Media Studio',
+      en: 'Exhibition booth graphic and spatial design for Buffalo Grill 25th Anniversary at Sabor Barranquilla 2026 with large-format fair menu and print collateral — Yavi Media Studio',
+    },
     year: '2026',
     deliverables: {
       es: ['Artes en escala 1:1 a 150 DPI para impresión en lona y vinilo adhesivo', 'Plano de ensamble y guía de instalación', 'Archivos de imprenta para menú y flyers'],
@@ -635,3 +711,16 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
     externalUrl: 'https://javierescobar.lovable.app/es/portafolio',
   },
 ];
+
+export const getPortfolioImageAlt = (
+  project: PortfolioItem,
+  language: 'es' | 'en'
+): string => {
+  if (project.imageAlt?.[language]) {
+    return project.imageAlt[language];
+  }
+  const clientPart = project.client ? ` (${project.client})` : '';
+  return language === 'es'
+    ? `${project.title}${clientPart} — ${project.categoryLabel.es} por Yavi Media Studio`
+    : `${project.title}${clientPart} — ${project.categoryLabel.en} by Yavi Media Studio`;
+};

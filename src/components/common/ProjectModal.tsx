@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PortfolioItem } from '../../types';
+import { getPortfolioImageAlt } from '../../data/portfolioData';
 import { useLanguage } from '../../context/LanguageContext';
 import {
   X,
@@ -266,7 +267,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       <img
                         key={currentPage.src}
                         src={currentPage.src}
-                        alt={`${project.title} — ${language === 'es' ? 'Página' : 'Page'} ${currentPage.number}: ${currentPage.label[language]}`}
+                        alt={
+                          currentPage.alt?.[language] ??
+                          `${project.title} — ${language === 'es' ? 'Página' : 'Page'} ${currentPage.number}: ${currentPage.label[language]}`
+                        }
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() => markImageFailed(currentPage.src)}
                         className={`rounded-lg border border-white/10 shadow-2xl bg-[#111114] ${
@@ -321,8 +327,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                           <div className="aspect-[3/4] bg-[#0A0A0C]">
                             <img
                               src={page.src}
-                              alt={page.label[language]}
+                              alt={
+                                page.alt?.[language] ??
+                                `${project.title} — ${language === 'es' ? 'Miniatura página' : 'Thumbnail page'} ${page.number}: ${page.label[language]}`
+                              }
                               loading="lazy"
+                              decoding="async"
                               referrerPolicy="no-referrer"
                               className="w-full h-full object-cover"
                             />
@@ -359,8 +369,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     <div className="bg-black overflow-hidden">
                       <img
                         src={page.src}
-                        alt={`${project.title} — ${page.label[language]}`}
+                        alt={
+                          page.alt?.[language] ??
+                          `${project.title} — ${language === 'es' ? 'Página' : 'Page'} ${page.number}: ${page.label[language]}`
+                        }
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.01]"
                       />
@@ -376,7 +390,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <div className="mt-6 rounded-xl overflow-hidden border border-white/10 bg-black aspect-[16/10] sm:aspect-[16/9] relative">
               <img
                 src={project.image}
-                alt={project.title}
+                alt={getPortfolioImageAlt(project, language)}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -393,9 +409,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     <div key={idx} className="rounded-xl overflow-hidden border border-white/10 bg-black">
                       <img
                         src={g.src}
-                        alt={language === 'es' ? g.alt_es || project.title : g.alt_en || project.title}
+                        alt={
+                          language === 'es'
+                            ? g.alt_es || getPortfolioImageAlt(project, 'es')
+                            : g.alt_en || getPortfolioImageAlt(project, 'en')
+                        }
                         className="w-full h-auto object-cover"
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                       />
                     </div>

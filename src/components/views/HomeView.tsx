@@ -3,13 +3,20 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import { updateDocumentHead } from '../../utils/seo';
 import { SERVICES_DATA } from '../../data/servicesData';
-import { PORTFOLIO_DATA } from '../../data/portfolioData';
+import { PORTFOLIO_DATA, getPortfolioImageAlt } from '../../data/portfolioData';
 import { STUDIO_CONTACT_INFO } from '../../data/faqData';
 import { ProjectModal } from '../common/ProjectModal';
 import { BrochureSection } from '../common/BrochureSection';
 import { SpotlightCard } from '../common/SpotlightCard';
 import { YaviLogo3DScene, LogoMaterialMode } from '../three/YaviLogo3DScene';
-import { PortfolioItem } from '../../types';
+import { HeroPortfolioStage } from '../home/HeroPortfolioStage';
+import { ClientLogoCarousel } from '../home/ClientLogoCarousel';
+import { RelevantStatsSection } from '../home/RelevantStatsSection';
+import {
+  PortfolioCategoryFilter,
+  PortfolioEmptyCategoryCard,
+} from '../common/PortfolioCategoryFilter';
+import { PortfolioItem, PortfolioCategory } from '../../types';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -26,9 +33,29 @@ import {
   TreePine,
   Crown,
   Zap,
+  Calculator,
 } from 'lucide-react';
 
 const SPECTRUM_ACCENTS = ['#00D2FF', '#FFB800', '#FF3D68', '#8B5CF6'];
+
+const HERO_QUICK_SERVICES: {
+  serviceId: string;
+  shortLabel: { es: string; en: string };
+}[] = [
+  { serviceId: 'brand-essential', shortLabel: { es: 'Identidad Visual', en: 'Brand Identity' } },
+  { serviceId: 'graphic-commercial', shortLabel: { es: 'Diseño & Menús', en: 'Design & Menus' } },
+  { serviceId: 'social-basic', shortLabel: { es: 'Redes Sociales', en: 'Social Media' } },
+  { serviceId: 'web-landing-basic', shortLabel: { es: 'Diseño Web', en: 'Web Design' } },
+  { serviceId: 'av-video-record-and-edit', shortLabel: { es: 'Video Reels', en: 'Short Video' } },
+];
+
+const HERO_PROJECT_IDS = [
+  'buffalo-grill-menu-digital-2025',
+  'entre-barriles-maridaje',
+  'chonchi-crunchy-buffalo-grill',
+  'chocolate-whisky-bar-fachada',
+  'infinitek-paris-madres',
+];
 
 const MATERIAL_OPTIONS: {
   id: LogoMaterialMode;
@@ -78,6 +105,8 @@ export const HomeView: React.FC = () => {
 
   const [activeModalProject, setActiveModalProject] = useState<PortfolioItem | null>(null);
   const [logoMaterial, setLogoMaterial] = useState<LogoMaterialMode>('chrome');
+  const [selectedQuickServiceId, setSelectedQuickServiceId] = useState<string>('brand-essential');
+  const [activePortfolioCategory, setActivePortfolioCategory] = useState<PortfolioCategory>('all');
 
   const getMaterialIcon = (id: LogoMaterialMode) => {
     switch (id) {
@@ -96,6 +125,13 @@ export const HomeView: React.FC = () => {
     }
   };
 
+  const selectedQuickService =
+    SERVICES_DATA.find((s) => s.id === selectedQuickServiceId) ?? SERVICES_DATA[0];
+
+  const heroShowcaseProjects = HERO_PROJECT_IDS.map((id) =>
+    PORTFOLIO_DATA.find((item) => item.id === id)
+  ).filter((item): item is PortfolioItem => Boolean(item));
+
   const featuredServices = SERVICES_DATA.filter(
     (s) =>
       s.id === 'graphic-commercial' ||
@@ -104,7 +140,10 @@ export const HomeView: React.FC = () => {
       s.id === 'web-landing-commercial'
   );
 
-  const featuredProjects = PORTFOLIO_DATA.slice(0, 6);
+  const featuredProjects =
+    activePortfolioCategory === 'all'
+      ? PORTFOLIO_DATA.slice(0, 6)
+      : PORTFOLIO_DATA.filter((item) => item.category === activePortfolioCategory);
 
   const marqueeItems =
     language === 'es'
@@ -129,114 +168,245 @@ export const HomeView: React.FC = () => {
           'BRANDING',
         ];
 
-  const openWhatsApp = (customMsg?: string) => {
+  const buildWhatsAppHref = (customMsg?: string) => {
     const text = customMsg
       ? encodeURIComponent(customMsg)
       : language === 'es'
       ? encodeURIComponent('Hola Javier / Yavi Media Studio, me gustaría cotizar un proyecto.')
       : encodeURIComponent('Hello Javier / Yavi Media Studio, I would like to inquire about a project.');
-    window.open(
-      `https://wa.me/${STUDIO_CONTACT_INFO.whatsappNumber}?text=${text}`,
-      '_blank',
-      'noopener,noreferrer'
+    return `https://wa.me/${STUDIO_CONTACT_INFO.whatsappNumber}?text=${text}`;
+  };
+
+  const openWhatsApp = (customMsg?: string) => {
+    window.open(buildWhatsAppHref(customMsg), '_blank', 'noopener,noreferrer');
+  };
+
+  const quickServiceWhatsAppHref = buildWhatsAppHref(
+    language === 'es'
+      ? `Hola Javier / Yavi Media Studio, quiero cotizar "${selectedQuickService.name.es}" (tarifa base ${selectedQuickService.formattedPrice.es}). ¿Me compartes disponibilidad y próximos pasos?`
+      : `Hello Javier / Yavi Media Studio, I would like to request a quote for "${selectedQuickService.name.en}" (starting at ${selectedQuickService.formattedPrice.en}). Could you share availability and next steps?`
+  );
+
+  const handleQuoteSelectedService = () => {
+    sessionStorage.setItem('yavi_quote_ref', selectedQuickService.name[language]);
+    setCurrentPage('contact');
+  };
+
+  const handleQuoteSimilarProject = (project: PortfolioItem) => {
+    sessionStorage.setItem(
+      'yavi_quote_ref',
+      language === 'es'
+        ? `Proyecto similar a: ${project.title}`
+        : `Project similar to: ${project.title}`
     );
+    setCurrentPage('contact');
   };
 
   return (
     <div className="w-full text-[#F5F5F3] bg-[#050507]">
-      {/* 1. AVANT-GARDE EDITORIAL HERO */}
+      {/* 1. DYNAMIC VISUAL & LEAD CONVERSION SPLIT HERO */}
       <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#050507]">
         {/* Architectural hairline grid */}
-        <div className="grid-lines absolute inset-0 pointer-events-none opacity-65" aria-hidden="true" />
-        {/* Subtle Yavi spectrum ambient glow */}
+        <div className="grid-lines absolute inset-0 pointer-events-none opacity-60" aria-hidden="true" />
+        {/* Restrained Yavi spectrum ambient glow */}
         <div
-          className="pointer-events-none absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full opacity-20 blur-[120px]"
+          className="pointer-events-none absolute -top-28 right-[-8%] w-[520px] h-[520px] rounded-full opacity-18 blur-[120px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(0,210,255,0.45) 0%, rgba(255,61,104,0.32) 48%, rgba(5,5,7,0) 75%)',
+              'radial-gradient(circle, rgba(0,210,255,0.42) 0%, rgba(255,61,104,0.28) 52%, rgba(5,5,7,0) 76%)',
           }}
           aria-hidden="true"
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-16 pb-14 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-white/55 mb-6">
-              <span className="inline-block w-10 h-[2px] yavi-spectrum-line" aria-hidden="true" />
-              <span className="text-white/90 font-semibold">{t('hero.badge')}</span>
-              <span aria-hidden="true" className="text-white/25">
-                ·
-              </span>
-              <span>Barranquilla, COL</span>
-            </div>
-
-            <h1
-              className="font-display font-extrabold tracking-[-0.04em] text-[#F5F5F3] leading-[0.95] max-w-5xl"
-              style={{ fontSize: 'clamp(2.75rem, 6.2vw, 5.75rem)' }}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-10 pb-10 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
+          {/* 2-Column Split-Screen Stage (items-stretch for balanced desktop rhythm) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* LEFT COLUMN: Value Proposition + Instant Service-to-Quote Funnel */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 flex flex-col justify-between"
             >
-              {language === 'es' ? (
-                <>
-                  Ideas que toman forma.
-                  <br />
-                  Marcas con <span className="yavi-spectrum-text">impacto visual.</span>
-                </>
-              ) : (
-                <>
-                  Ideas taking form.
-                  <br />
-                  Brands with <span className="yavi-spectrum-text">visual impact.</span>
-                </>
-              )}
-            </h1>
+              <div>
+                {/* Clean Unboxed Kicker */}
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-white/60 mb-5">
+                  <span className="inline-block w-8 h-[2px] yavi-spectrum-line" aria-hidden="true" />
+                  <span className="text-white/90 font-semibold">{t('hero.badge')}</span>
+                  <span aria-hidden="true" className="text-white/25">
+                    ·
+                  </span>
+                  <span>Barranquilla, Colombia</span>
+                </div>
 
-            <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <p className="lg:col-span-6 text-base sm:text-lg text-white/65 leading-relaxed max-w-xl">
-                {language === 'es'
-                  ? 'Identidad visual, diseño editorial, plataformas web y producción audiovisual con dirección creativa propia para marcas que lideran.'
-                  : 'Visual identity, editorial design, web platforms, and audiovisual craft with original art direction built for brands that lead.'}
-              </p>
-
-              <div className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setCurrentPage('portfolio')}
-                  className="btn-primary py-3.5 px-6 text-xs group"
+                <h1
+                  className="font-display font-extrabold tracking-[-0.035em] text-[#F5F5F3] leading-[0.98]"
+                  style={{
+                    fontSize: 'clamp(2.25rem, 3.85vw, 3.65rem)',
+                    textWrap: 'balance',
+                  }}
                 >
-                  <span>{language === 'es' ? 'Ver Portafolio' : 'View Portfolio'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </button>
+                  {language === 'es' ? (
+                    <>
+                      Diseño que posiciona tu marca y{' '}
+                      <span className="yavi-spectrum-text">convierte clientes.</span>
+                    </>
+                  ) : (
+                    <>
+                      Design that positions your brand and{' '}
+                      <span className="yavi-spectrum-text">converts clients.</span>
+                    </>
+                  )}
+                </h1>
 
-                <button
-                  type="button"
-                  onClick={() => setCurrentPage('services')}
-                  className="btn-ghost py-3.5 px-6 text-xs group"
-                >
-                  <span>{t('hero.ctaServices')}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                <p className="mt-5 text-[15px] sm:text-base text-white/65 leading-relaxed max-w-xl">
+                  {language === 'es'
+                    ? 'Creamos identidades visuales, menús digitales, empaques, campañas y sitios web listos para vender, con tarifas claras en COP y atención directa.'
+                    : 'We craft visual identities, digital menus, packaging, ad campaigns, and websites built to sell—with transparent COP rates and direct studio direction.'}
+                </p>
 
-                <button
-                  type="button"
-                  onClick={() => openWhatsApp()}
-                  className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-[#25D366]/12 border border-[#25D366]/35 text-[#25D366] hover:bg-[#25D366]/20 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  title="WhatsApp directo"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>WhatsApp</span>
-                </button>
+                {/* Interactive Quick-Quote Service Selector (Real SERVICES_DATA pricing) */}
+                <div className="mt-7 p-4 sm:p-5 rounded-2xl bg-[#0B0B10] border border-white/[0.09]">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-xs font-medium text-white/75">
+                      {language === 'es'
+                        ? '¿Qué proyecto necesitas cotizar hoy?'
+                        : 'What project are you looking to quote today?'}
+                    </span>
+                    <span className="text-[11px] font-mono text-white/45 tabular-nums">
+                      {language === 'es' ? 'Tarifas 2026' : '2026 Rates'}
+                    </span>
+                  </div>
+
+                  {/* Interactive Segmented Discipline Buttons */}
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    role="tablist"
+                    aria-label={language === 'es' ? 'Especialidades cotizables' : 'Quotable services'}
+                  >
+                    {HERO_QUICK_SERVICES.map((item) => {
+                      const isActive = item.serviceId === selectedQuickService.id;
+                      return (
+                        <button
+                          key={item.serviceId}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => setSelectedQuickServiceId(item.serviceId)}
+                          className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                            isActive
+                              ? 'bg-[#F5F5F3] text-[#050507]'
+                              : 'bg-white/[0.04] text-white/70 hover:text-white hover:bg-white/[0.09]'
+                          }`}
+                        >
+                          {item.shortLabel[language]}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Live Dynamic Price & Scope Readout */}
+                  <div className="mt-4 pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[#F5F5F3] truncate">
+                        {selectedQuickService.name[language]}
+                      </p>
+                      <p className="text-xs text-white/60 mt-0.5 line-clamp-2 leading-relaxed">
+                        {selectedQuickService.shortDescription[language]}
+                      </p>
+                    </div>
+                    <div className="sm:text-right shrink-0">
+                      <p className="text-[11px] font-mono text-white/45">
+                        {language === 'es' ? 'Inversión desde' : 'Starting at'}
+                      </p>
+                      <p className="font-mono text-lg sm:text-xl font-bold text-[#00D2FF] tabular-nums whitespace-nowrap">
+                        {selectedQuickService.formattedPrice[language]}
+                      </p>
+                      {selectedQuickService.unit && (
+                        <p className="text-[11px] text-white/45">
+                          {selectedQuickService.unit[language]}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </motion.div>
 
-          {/* Clean Architectural Trust Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-7 mt-12 lg:mt-16 border-t border-white/[0.08] text-xs text-white/55">
+              {/* Primary Conversion Action Block */}
+              <div className="mt-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={quickServiceWhatsAppHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-[#25D366] text-[#050507] hover:bg-[#20bd5a] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-[#050507]" />
+                    <span>
+                      {language === 'es' ? 'Cotizar por WhatsApp' : 'Quote via WhatsApp'}
+                    </span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleQuoteSelectedService}
+                    className="btn-ghost py-3.5 px-5 text-xs group"
+                  >
+                    <Calculator className="w-3.5 h-3.5 text-white/70" />
+                    <span>
+                      {language === 'es' ? 'Cotizar en formulario' : 'Quote via Form'}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage('portfolio')}
+                    className="inline-flex items-center gap-1.5 text-white/80 hover:text-[#00D2FF] font-medium transition-colors cursor-pointer group"
+                  >
+                    <span>
+                      {language === 'es' ? 'Explorar portafolio completo' : 'Explore full portfolio'}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                  <span className="text-white/20" aria-hidden="true">
+                    ·
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage('services')}
+                    className="text-white/65 hover:text-white transition-colors cursor-pointer"
+                  >
+                    {language === 'es' ? 'Ver lista completa de tarifas' : 'View full rate card'}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* RIGHT COLUMN: Dynamic Interactive Showcase of Real Featured Works */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6"
+            >
+              <HeroPortfolioStage
+                projects={heroShowcaseProjects}
+                language={language}
+                onOpenProject={(project) => setActiveModalProject(project)}
+                onQuoteSimilar={handleQuoteSimilarProject}
+              />
+            </motion.div>
+          </div>
+
+          {/* Clean Architectural Commercial Guarantees Row */}
+          <div className="mt-10 pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-xs text-white/60">
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#00D2FF] shrink-0" />
               <span>
-                {language === 'es' ? 'Garantía técnica de 5 días' : '5-day technical warranty'}
+                {language === 'es' ? 'Garantía técnica oficial de 5 días' : 'Official 5-day technical warranty'}
               </span>
             </div>
             <div className="flex items-center gap-2.5">
@@ -248,12 +418,18 @@ export const HomeView: React.FC = () => {
             <div className="flex items-center gap-2.5">
               <Compass className="w-4 h-4 text-[#FF3D68] shrink-0" />
               <span>
-                {language === 'es' ? 'Tarifas claras en COP' : 'Transparent COP rates'}
+                {language === 'es' ? 'Tarifas claras y transparentes en COP' : 'Transparent COP studio rates'}
               </span>
             </div>
           </div>
         </div>
       </section>
+
+      {/* 1B. PAST CLIENTS & PARTNERS LOGO CAROUSEL (GRAYSCALE-TO-COLOR HOVER) */}
+      <ClientLogoCarousel
+        language={language}
+        onOpenProject={(project) => setActiveModalProject(project)}
+      />
 
       {/* 2. FULL-BLEED KINETIC TYPOGRAPHY MARQUEE */}
       <section
@@ -276,7 +452,10 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. ASYMMETRIC EDITORIAL PORTFOLIO SHOWCASE */}
+      {/* 3. RELEVANT STUDIO STATS & ANIMATED COUNTERS */}
+      <RelevantStatsSection language={language} />
+
+      {/* 4. ASYMMETRIC EDITORIAL PORTFOLIO SHOWCASE */}
       <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -303,10 +482,47 @@ export const HomeView: React.FC = () => {
             </button>
           </div>
 
-          {/* Asymmetric Gallery Grid: Lead #1 project (Buffalo Grill) spans 2 columns on desktop */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-            {featuredProjects.map((project, index) => {
-              const isLead = index === 0;
+          {/* Interactive Project Category Filter (Branding, Graphic Design, Web, Audiovisual, etc.) */}
+          <div className="mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+            <PortfolioCategoryFilter
+              activeCategory={activePortfolioCategory}
+              onSelectCategory={setActivePortfolioCategory}
+              projects={PORTFOLIO_DATA}
+              language={language}
+              className="pb-0"
+            />
+            <span className="text-xs font-mono text-white/45 shrink-0 tabular-nums">
+              {featuredProjects.length}{' '}
+              {language === 'es'
+                ? featuredProjects.length === 1
+                  ? 'proyecto'
+                  : 'proyectos'
+                : featuredProjects.length === 1
+                ? 'project'
+                : 'projects'}
+            </span>
+          </div>
+
+          {/* Asymmetric Gallery Grid: Lead #1 project (Buffalo Grill) spans 2 columns on desktop when showing All */}
+          {featuredProjects.length === 0 ? (
+            <PortfolioEmptyCategoryCard
+              category={activePortfolioCategory}
+              language={language}
+              onReset={() => setActivePortfolioCategory('all')}
+              onRequestSamples={(categoryLabel) => {
+                sessionStorage.setItem(
+                  'yavi_quote_ref',
+                  language === 'es'
+                    ? `Muestras y cotización de ${categoryLabel}`
+                    : `Samples & quote for ${categoryLabel}`
+                );
+                setCurrentPage('contact');
+              }}
+            />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+              {featuredProjects.map((project, index) => {
+                const isLead = activePortfolioCategory === 'all' && index === 0;
               return (
                 <SpotlightCard
                   key={project.id}
@@ -323,8 +539,9 @@ export const HomeView: React.FC = () => {
                   >
                     <img
                       src={project.image}
-                      alt={project.title}
-                      loading={isLead ? 'eager' : 'lazy'}
+                      alt={getPortfolioImageAlt(project, language)}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       referrerPolicy="no-referrer"
                     />
@@ -414,7 +631,8 @@ export const HomeView: React.FC = () => {
                 </SpotlightCard>
               );
             })}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 

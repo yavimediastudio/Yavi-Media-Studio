@@ -263,9 +263,23 @@
   animation-play-state: paused;
 }
 
+/* Smooth Client Logo Carousel */
+.animate-logo-carousel {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-logo-carousel:hover,
+.animate-logo-carousel:focus-within {
+  animation-play-state: paused;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-logo-carousel {
     animation: none;
   }
   .animate-rise {
