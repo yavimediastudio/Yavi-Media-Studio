@@ -67,6 +67,8 @@ const MATERIAL_OPTIONS: {
   },
 ];
 
+const SHOW_3D_LOGO_LAB = false;
+
 export const HomeView: React.FC = () => {
   const { language, setCurrentPage, t } = useLanguage();
 
@@ -688,7 +690,11 @@ export const HomeView: React.FC = () => {
       </section>
 
       {/* 8. MONUMENTAL CALL TO ACTION */}
-      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative overflow-hidden">
+      <section
+        className={`py-24 lg:py-32 ${
+          SHOW_3D_LOGO_LAB ? 'border-b border-white/[0.08]' : ''
+        } bg-[#050507] relative overflow-hidden`}
+      >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="w-20 h-[2px] yavi-spectrum-line mx-auto mb-6" aria-hidden="true" />
           <p className="text-[11px] font-mono uppercase tracking-[0.26em] text-white/50 mb-4">
@@ -726,7 +732,8 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 9. INTERACTIVE 3D OFFICIAL LOGO MATERIAL LAB (CLOSING MODULE) */}
+      {/* 9. INTERACTIVE 3D OFFICIAL LOGO MATERIAL LAB (TEMPORARILY HIDDEN) */}
+      {SHOW_3D_LOGO_LAB && (
       <section className="py-20 lg:py-28 bg-[#07070B] relative overflow-hidden">
         <div className="grid-lines absolute inset-0 pointer-events-none opacity-45" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -808,6 +815,7 @@ export const HomeView: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* Interactive Project Modal (includes 8-page Buffalo Grill Menu viewer) */}
       <ProjectModal
