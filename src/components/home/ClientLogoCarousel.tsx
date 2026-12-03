@@ -131,7 +131,7 @@ export const ClientLogoCarousel: React.FC<ClientLogoCarouselProps> = ({
       </div>
 
       {/* Carousel Viewport with Soft Edge Fades */}
-      <div className="relative w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden py-1">
         <div
           className="pointer-events-none absolute inset-y-0 left-0 w-14 sm:w-28 z-10 bg-gradient-to-r from-[#050507] via-[#050507]/80 to-transparent"
           aria-hidden="true"
@@ -141,7 +141,7 @@ export const ClientLogoCarousel: React.FC<ClientLogoCarouselProps> = ({
           aria-hidden="true"
         />
 
-        <div className="animate-logo-carousel flex items-center gap-4 px-4">
+        <div className="animate-logo-carousel flex items-center gap-12 sm:gap-16 lg:gap-20 px-6">
           {CAROUSEL_ITEMS.map((brand, index) => (
             <button
               key={`${brand.id}-${index}`}
@@ -152,18 +152,18 @@ export const ClientLogoCarousel: React.FC<ClientLogoCarouselProps> = ({
                   ? `Ver caso de ${brand.name}`
                   : `View ${brand.name} case study`
               }
-              className="group relative h-[84px] overflow-hidden flex items-center gap-3.5 px-6 rounded-2xl bg-[#0B0B10]/85 border border-white/[0.08] hover:border-white/25 hover:bg-[#111119] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D2FF]"
+              className="group relative h-[84px] flex items-center gap-2.5 px-2 rounded-xl bg-transparent border-0 transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00D2FF]"
             >
               {/* Monochrome-to-Vivid / Muted-to-Pure-White Brand Lockup */}
               <div
-                className={`flex items-center gap-3.5 transition-all duration-300 ease-out ${
+                className={`h-full flex items-center gap-3.5 transition-all duration-300 ease-out ${
                   brand.logoImage
                     ? 'opacity-55 group-hover:opacity-100 group-focus-visible:opacity-100'
                     : 'grayscale opacity-55 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100'
                 }`}
               >
                 {brand.logoImage ? (
-                  <div className="h-full flex items-center justify-center px-1">
+                  <div className="h-full flex items-center justify-center">
                     <img
                       src={brand.logoImage}
                       alt={brand.logoAlt?.[language] ?? brand.name}
