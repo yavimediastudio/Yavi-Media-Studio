@@ -11,6 +11,7 @@ import { Footer } from './components/layout/Footer';
 import { HomeView } from './components/views/HomeView';
 import { ServicesView } from './components/views/ServicesView';
 import { PortfolioView } from './components/views/PortfolioView';
+import { BlogView } from './components/views/BlogView';
 import { AboutView } from './components/views/AboutView';
 import { HowWeWorkView } from './components/views/HowWeWorkView';
 import { ContactView } from './components/views/ContactView';
@@ -18,6 +19,7 @@ import { FaqView } from './components/views/FaqView';
 import { PrivacyView } from './components/views/PrivacyView';
 import { TermsView } from './components/views/TermsView';
 import { WhatsAppButton } from './components/common/WhatsAppButton';
+import { NewsletterSection } from './components/common/NewsletterSection';
 
 const MainContent: React.FC = () => {
   const { currentPage } = useLanguage();
@@ -30,6 +32,8 @@ const MainContent: React.FC = () => {
         return <ServicesView />;
       case 'portfolio':
         return <PortfolioView />;
+      case 'blog':
+        return <BlogView />;
       case 'about':
         return <AboutView />;
       case 'process':
@@ -67,6 +71,8 @@ const MainContent: React.FC = () => {
         </main>
 
         <WhatsAppButton />
+
+        <NewsletterSection />
 
         <Footer />
       </div>

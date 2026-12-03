@@ -89,6 +89,7 @@ export const Footer: React.FC = () => {
                   ['home', 'nav.home'],
                   ['services', 'nav.services'],
                   ['portfolio', 'nav.portfolio'],
+                  ['blog', 'nav.blog'],
                   ['about', 'nav.about'],
                   ['process', 'nav.process'],
                   ['contact', 'nav.contact'],

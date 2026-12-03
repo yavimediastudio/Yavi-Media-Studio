@@ -11,8 +11,9 @@ interface ClientBrandEntry {
   accentColor: string;
   logoImage?: string;
   logoInvertToWhite?: boolean;
+  logoHeightClass?: string;
   logoAlt?: { es: string; en: string };
-  renderMark?: (uid: string) => React.ReactNode;
+  renderMark?: () => React.ReactNode;
 }
 
 const CLIENT_BRANDS: ClientBrandEntry[] = [
@@ -22,22 +23,12 @@ const CLIENT_BRANDS: ClientBrandEntry[] = [
     subtitle: { es: 'Gastronomía · 25 Años', en: 'Hospitality · 25 Years' },
     projectId: 'buffalo-grill-menu-digital-2025',
     accentColor: '#FF4D2E',
-    renderMark: (uid) => (
-      <svg viewBox="0 0 40 40" className="w-9 h-9 shrink-0" aria-hidden="true">
-        <rect x="2" y="2" width="36" height="36" rx="10" fill="#2A120E" stroke="#FF4D2E" strokeWidth="1.5" />
-        <path
-          d="M10 15c2.2 2.6 5.2 3.8 10 3.8s7.8-1.2 10-3.8c-.4 5.1-3.3 8.2-6.7 9.4l-3.3 6.1-3.3-6.1C13.3 23.2 10.4 20.1 10 15Z"
-          fill={`url(#bg-flame-${uid})`}
-        />
-        <circle cx="20" cy="14" r="2.2" fill="#FFB800" />
-        <defs>
-          <linearGradient id={`bg-flame-${uid}`} x1="10" y1="15" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#FFB800" />
-            <stop offset="1" stopColor="#FF3B1F" />
-          </linearGradient>
-        </defs>
-      </svg>
-    ),
+    logoImage: '/assets/aistudio/logos_buffalo_colores_mary_Mesa_de_trabajo_1_79a3cd05.png',
+    logoHeightClass: 'h-12 sm:h-[56px] max-w-[185px]',
+    logoAlt: {
+      es: 'Logotipo oficial de Buffalo Grill en versión blanca — Cliente de Yavi Media Studio',
+      en: 'Official Buffalo Grill white logo — Yavi Media Studio client',
+    },
   },
   {
     id: 'infinitek-paris',
@@ -47,6 +38,7 @@ const CLIENT_BRANDS: ClientBrandEntry[] = [
     accentColor: '#E6C57B',
     logoImage: '/assets/aistudio/image_9e24759e.png',
     logoInvertToWhite: true,
+    logoHeightClass: 'h-8 sm:h-9 max-w-[165px]',
     logoAlt: {
       es: 'Logotipo oficial de Infinitek Paris en versión blanca — Cliente de Yavi Media Studio',
       en: 'Official Infinitek Paris white logo — Yavi Media Studio client',
@@ -54,18 +46,29 @@ const CLIENT_BRANDS: ClientBrandEntry[] = [
   },
   {
     id: 'chocolate-whisky-bar',
-    name: 'CHOCOLATE',
+    name: 'CHOCOLATE WHISKY BAR',
     subtitle: { es: '1920 Whisky Bar', en: '1920 Whisky Bar' },
     projectId: 'chocolate-whisky-bar-fachada',
     accentColor: '#D99B4E',
-    renderMark: () => (
-      <svg viewBox="0 0 40 40" className="w-9 h-9 shrink-0" aria-hidden="true">
-        <rect x="2" y="2" width="36" height="36" rx="10" fill="#21140E" stroke="#D99B4E" strokeWidth="1.4" />
-        <polygon points="20,8 32,20 20,32 8,20" fill="none" stroke="#D99B4E" strokeWidth="1.6" />
-        <polygon points="20,13 27,20 20,27 13,20" fill="#C86D3B" />
-        <circle cx="20" cy="20" r="2.2" fill="#FFE6B3" />
-      </svg>
-    ),
+    logoImage: '/assets/aistudio/Logos_Chocolate-04_3dbf39df.png',
+    logoHeightClass: 'h-[82px] sm:h-[94px] max-w-[220px]',
+    logoAlt: {
+      es: 'Logotipo oficial de Chocolate Whisky Bar en versión blanca — Cliente de Yavi Media Studio',
+      en: 'Official Chocolate Whisky Bar white logo — Yavi Media Studio client',
+    },
+  },
+  {
+    id: 'varadero',
+    name: 'VARADERO',
+    subtitle: { es: 'Desde 1999 · Ron & Lounge', en: 'Since 1999 · Rum & Lounge' },
+    projectId: 'varadero-cata-ron',
+    accentColor: '#F59E0B',
+    logoImage: '/assets/aistudio/logo_varadero__blanco_1f1c2370.png',
+    logoHeightClass: 'h-10 sm:h-11 max-w-[160px]',
+    logoAlt: {
+      es: 'Logotipo oficial de Varadero Desde 1999 en versión blanca — Cliente de Yavi Media Studio',
+      en: 'Official Varadero Since 1999 white logo — Yavi Media Studio client',
+    },
   },
   {
     id: 'grupo-trg',
@@ -73,30 +76,12 @@ const CLIENT_BRANDS: ClientBrandEntry[] = [
     subtitle: { es: 'Identidad Corporativa', en: 'Corporate Group' },
     projectId: 'grupo-trg-identidad',
     accentColor: '#00D2FF',
-    renderMark: () => (
-      <svg viewBox="0 0 40 40" className="w-9 h-9 shrink-0" aria-hidden="true">
-        <rect x="2" y="2" width="36" height="36" rx="10" fill="#0B1929" stroke="#00D2FF" strokeWidth="1.4" />
-        <path d="M11 13h18v4h-7v12h-4V17h-7v-4Z" fill="#00D2FF" />
-        <path d="M24 21h5v8h-5v-8Z" fill="#3B82F6" />
-      </svg>
-    ),
-  },
-  {
-    id: 'varadero',
-    name: 'VARADERO',
-    subtitle: { es: 'Ron & Coctelería', en: 'Rum & Lounge' },
-    projectId: 'varadero-cata-ron',
-    accentColor: '#F59E0B',
-    renderMark: () => (
-      <svg viewBox="0 0 40 40" className="w-9 h-9 shrink-0" aria-hidden="true">
-        <rect x="2" y="2" width="36" height="36" rx="10" fill="#1D160B" stroke="#F59E0B" strokeWidth="1.4" />
-        <path
-          d="M11 13l9 15 9-15h-4.5L20 21.2 15.5 13H11Z"
-          fill="#F59E0B"
-        />
-        <path d="M12 29c2.5-1.5 5.3-1.5 8 0s5.5 1.5 8 0" stroke="#14B8A6" strokeWidth="2" strokeLinecap="round" fill="none" />
-      </svg>
-    ),
+    logoImage: '/assets/aistudio/Logo_y_lettering_TRG-06_a9fa9d75.png',
+    logoHeightClass: 'h-8 sm:h-9 max-w-[185px]',
+    logoAlt: {
+      es: 'Logotipo oficial de Grupo TRG en versión blanca — Cliente de Yavi Media Studio',
+      en: 'Official Grupo TRG white logo — Yavi Media Studio client',
+    },
   },
 ];
 
@@ -140,8 +125,8 @@ export const ClientLogoCarousel: React.FC<ClientLogoCarouselProps> = ({
 
         <span className="text-[11px] font-mono text-white/40">
           {language === 'es'
-            ? 'Pasa el cursor para revelar · Clic para ver el caso'
-            : 'Hover to reveal color · Click to inspect case'}
+            ? 'Pasa el cursor para resaltar · Clic para ver el caso'
+            : 'Hover to highlight · Click to inspect case'}
         </span>
       </div>
 
@@ -167,32 +152,32 @@ export const ClientLogoCarousel: React.FC<ClientLogoCarouselProps> = ({
                   ? `Ver caso de ${brand.name}`
                   : `View ${brand.name} case study`
               }
-              className="group relative flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-[#0B0B10]/85 border border-white/[0.08] hover:border-white/25 hover:bg-[#111119] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D2FF]"
+              className="group relative h-[84px] overflow-hidden flex items-center gap-3.5 px-6 rounded-2xl bg-[#0B0B10]/85 border border-white/[0.08] hover:border-white/25 hover:bg-[#111119] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D2FF]"
             >
-              {/* Grayscale-to-Color (or Muted-to-Pure-White) Brand Lockup */}
+              {/* Monochrome-to-Vivid / Muted-to-Pure-White Brand Lockup */}
               <div
                 className={`flex items-center gap-3.5 transition-all duration-300 ease-out ${
-                  brand.logoImage && brand.logoInvertToWhite
-                    ? 'opacity-60 group-hover:opacity-100 group-focus-visible:opacity-100'
+                  brand.logoImage
+                    ? 'opacity-55 group-hover:opacity-100 group-focus-visible:opacity-100'
                     : 'grayscale opacity-55 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100'
                 }`}
               >
                 {brand.logoImage ? (
-                  <div className="h-9 flex items-center px-1">
+                  <div className="h-full flex items-center justify-center px-1">
                     <img
                       src={brand.logoImage}
                       alt={brand.logoAlt?.[language] ?? brand.name}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className={`h-8 sm:h-9 w-auto max-w-[165px] object-contain select-none ${
-                        brand.logoInvertToWhite ? 'brightness-0 invert' : ''
-                      }`}
+                      className={`w-auto object-contain select-none ${
+                        brand.logoHeightClass ?? 'h-9 max-w-[160px]'
+                      } ${brand.logoInvertToWhite ? 'brightness-0 invert' : ''}`}
                     />
                   </div>
                 ) : (
                   <>
-                    {brand.renderMark?.(String(index))}
+                    {brand.renderMark?.()}
                     <div className="text-left">
                       <span className="block font-display text-sm sm:text-[15px] font-extrabold tracking-[0.04em] text-[#F5F5F3] leading-tight whitespace-nowrap">
                         {brand.name}

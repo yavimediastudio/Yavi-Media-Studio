@@ -4,6 +4,7 @@ export type PageId =
   | 'home'
   | 'services'
   | 'portfolio'
+  | 'blog'
   | 'about'
   | 'process'
   | 'contact'

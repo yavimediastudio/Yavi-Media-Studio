@@ -161,6 +161,40 @@ export const SEO_DATA: Record<PageId, PageSEOConfig> = {
     }),
   },
 
+  blog: {
+    title: {
+      es: 'Blog & Insights Creativos sobre Diseño y Tecnología – YAVI MEDIA STUDIO',
+      en: 'Blog & Creative Insights on Design & Technology – YAVI MEDIA STUDIO',
+    },
+    description: {
+      es: 'Artículos breves sobre tendencias de diseño gráfico, identidad visual fluida, menús digitales, UX y tecnología creativa escritos desde Yavi Media Studio.',
+      en: 'Concise studio essays on graphic design trends, fluid visual identities, digital menus, UX, and creative technology by Yavi Media Studio.',
+    },
+    keywords: {
+      es: 'Blog diseño gráfico Barranquilla, Tendencias branding 2026, Insights creativos diseño y tecnología, Menús digitales UX, Yavi Media Studio blog',
+      en: 'Graphic design blog Colombia, Branding trends 2026, Creative design and technology insights, Digital menu UX, Yavi Media Studio blog',
+    },
+    ogType: 'website',
+    image: '/images/portfolio_digital_editorial_1793512043842.jpg',
+    schema: (origin, lang) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name:
+        lang === 'es'
+          ? 'Blog & Insights Creativos – Yavi Media Studio'
+          : 'Blog & Creative Insights – Yavi Media Studio',
+      description:
+        lang === 'es'
+          ? 'Artículos sobre tendencias en diseño, dirección de arte y tecnología visual.'
+          : 'Articles on design trends, art direction, and visual technology.',
+      url: `${origin}/#blog`,
+      publisher: {
+        '@type': 'Organization',
+        name: 'Yavi Media Studio',
+      },
+    }),
+  },
+
   about: {
     title: {
       es: 'Nosotros – Estudio Creativo de Javier Escobar en Barranquilla | YAVI',

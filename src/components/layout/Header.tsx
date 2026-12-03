@@ -13,6 +13,7 @@ export const Header: React.FC = () => {
     { id: 'home', labelKey: 'nav.home' },
     { id: 'services', labelKey: 'nav.services' },
     { id: 'portfolio', labelKey: 'nav.portfolio' },
+    { id: 'blog', labelKey: 'nav.blog' },
     { id: 'about', labelKey: 'nav.about' },
     { id: 'process', labelKey: 'nav.process' },
     { id: 'contact', labelKey: 'nav.contact' },
@@ -22,6 +23,7 @@ export const Header: React.FC = () => {
     { id: 'home', labelKey: 'nav.home' },
     { id: 'services', labelKey: 'nav.services' },
     { id: 'portfolio', labelKey: 'nav.portfolio' },
+    { id: 'blog', labelKey: 'nav.blog' },
     { id: 'about', labelKey: 'nav.about' },
     { id: 'process', labelKey: 'nav.process' },
     { id: 'contact', labelKey: 'nav.contact' },
@@ -51,13 +53,24 @@ export const Header: React.FC = () => {
     };
   }, [currentPage]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (page: PageId) => {
     setCurrentPage(page);
     setMobileMenuOpen(false);
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#050507]/95 border-b border-white/[0.08]">
+    <header className="sticky top-0 z-40 w-full bg-[#050507]/95 backdrop-blur-md border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
         {/* Left: Official Yavi Media Studio Logo */}
         <div className="shrink-0">
@@ -65,7 +78,10 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Center: Editorial navigation links with Yavi spectrum active underline */}
-        <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide">
+        <nav
+          aria-label={language === 'es' ? 'Navegación principal' : 'Primary navigation'}
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] font-medium tracking-wide"
+        >
           {mainNavItems.map((item) => {
             const isActive = currentPage === item.id;
             return (
@@ -73,6 +89,7 @@ export const Header: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? 'page' : undefined}
                 className={`whitespace-nowrap shrink-0 py-1.5 relative transition-colors cursor-pointer ${
                   isActive
                     ? 'text-[#F5F5F3] font-semibold'
@@ -88,9 +105,10 @@ export const Header: React.FC = () => {
           })}
         </nav>
 
-        {/* Right: Language Switcher + Primary Action */}
-        <div className="hidden sm:flex items-center gap-3.5 shrink-0">
-          <div className="flex items-center gap-1 px-1.5 py-1 bg-white/[0.03] border border-white/[0.1] rounded-full text-[11px] font-semibold">
+        {/* Right: Language Switcher, Primary Action & Compact Menu Toggle (< lg) */}
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          {/* Desktop / Tablet Language Switcher */}
+          <div className="hidden sm:flex items-center gap-1 px-1.5 py-1 bg-white/[0.03] border border-white/[0.1] rounded-full text-[11px] font-semibold">
             <Globe className="w-3.5 h-3.5 text-white/40 ml-1" />
             <button
               type="button"
@@ -118,34 +136,47 @@ export const Header: React.FC = () => {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleNavClick('contact')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] bg-[#F5F5F3] text-[#050507] hover:bg-white transition-transform hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer group"
-          >
-            <span>{t('nav.startProject')}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#050507] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
-        </div>
-
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2 sm:hidden">
+          {/* Mobile Single-Button Language Toggle */}
           <button
             type="button"
             onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
-            className="px-2.5 py-1.5 text-[11px] font-bold text-white/85 border border-white/15 rounded-full bg-white/[0.04]"
-            aria-label="Toggle language"
+            className="sm:hidden px-2.5 py-1.5 text-[11px] font-bold text-white/85 border border-white/15 rounded-full bg-white/[0.04] cursor-pointer"
+            aria-label={language === 'es' ? 'Cambiar idioma a inglés' : 'Switch language to Spanish'}
           >
             {language.toUpperCase()}
           </button>
 
+          {/* Primary CTA (sm+) */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-white/85 hover:text-white bg-white/[0.04] rounded-full border border-white/12 transition-colors"
-            aria-label="Toggle mobile menu"
+            onClick={() => handleNavClick('contact')}
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] bg-[#F5F5F3] text-[#050507] hover:bg-white transition-transform hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer group"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <span>{t('nav.startProject')}</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#050507] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+
+          {/* Responsive Menu Button (visible on all viewports < lg where center nav collapses) */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="site-nav-drawer"
+            aria-label={
+              mobileMenuOpen
+                ? language === 'es'
+                  ? 'Cerrar menú de navegación'
+                  : 'Close navigation menu'
+                : language === 'es'
+                ? 'Abrir menú de navegación'
+                : 'Open navigation menu'
+            }
+            className="lg:hidden inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold text-white/90 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] rounded-full border border-white/14 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            <span className="hidden sm:inline">
+              {language === 'es' ? 'Menú' : 'Menu'}
+            </span>
           </button>
         </div>
       </div>
@@ -157,10 +188,14 @@ export const Header: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* Mobile Navigation Drawer */}
+      {/* Responsive Navigation Drawer (Mobile & Tablet < lg) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-white/10 bg-[#050507] px-5 pt-4 pb-6">
-          <div className="flex flex-col space-y-1">
+        <nav
+          id="site-nav-drawer"
+          aria-label={language === 'es' ? 'Menú de páginas del sitio' : 'Site pages menu'}
+          className="lg:hidden border-b border-white/10 bg-[#050507] px-5 pt-4 pb-6"
+        >
+          <div className="max-w-7xl mx-auto flex flex-col space-y-1">
             {allNavItems.map((item) => {
               const isActive = currentPage === item.id;
               return (
@@ -168,7 +203,8 @@ export const Header: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between cursor-pointer ${
                     isActive
                       ? 'bg-white/[0.08] text-white font-semibold'
                       : 'text-white/65 hover:bg-white/[0.04] hover:text-white'
@@ -179,17 +215,17 @@ export const Header: React.FC = () => {
                 </button>
               );
             })}
-            <div className="pt-4">
+            <div className="pt-4 sm:hidden">
               <button
                 type="button"
                 onClick={() => handleNavClick('contact')}
-                className="w-full py-3 px-4 rounded-full bg-[#F5F5F3] text-[#050507] text-xs font-bold uppercase tracking-[0.14em] text-center"
+                className="w-full py-3 px-4 rounded-full bg-[#F5F5F3] text-[#050507] text-xs font-bold uppercase tracking-[0.14em] text-center cursor-pointer"
               >
                 {t('nav.startProject')}
               </button>
             </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

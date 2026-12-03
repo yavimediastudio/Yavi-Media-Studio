@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { updateDocumentHead } from '../../utils/seo';
 import { SpotlightCard } from '../common/SpotlightCard';
+import { StudioStatsSection } from '../common/StudioStatsSection';
 import { MapPin, User, Users, Compass, ArrowRight } from 'lucide-react';
 
 export const AboutView: React.FC = () => {
@@ -34,9 +35,10 @@ export const AboutView: React.FC = () => {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        {/* Founder & Core Philosophy */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-20 border-b border-white/[0.08]">
+      <section className="border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          {/* Founder & Core Philosophy */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7 space-y-6">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F5F5F3]">
               {t('about.story.title')}
@@ -99,8 +101,14 @@ export const AboutView: React.FC = () => {
               </div>
             </div>
           </SpotlightCard>
+          </div>
         </div>
+      </section>
 
+      {/* Studio Statistics with Viewport-Triggered Animated Counters */}
+      <StudioStatsSection language={language} surface="elevated" headingId="about-studio-stats" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-24">
         {/* Studio Values */}
         <div className="py-20 border-b border-white/[0.08]">
           <div className="max-w-2xl mb-12">

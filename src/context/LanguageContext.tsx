@@ -26,6 +26,8 @@ const translations: Record<Language, Record<string, string>> = {
     'seo.services.description': 'Tarifas oficiales de lanzamiento en pesos colombianos: diseño gráfico ($40k-$100k), planes de redes ($300k-$600k), identidad visual ($650k), diseño web Lovable y producción de video.',
     'seo.portfolio.title': 'Portafolio de Proyectos & Casos de Estudio – YAVI MEDIA STUDIO',
     'seo.portfolio.description': 'Casos reales de identidad de marca, plataformas web con Lovable, diseño editorial y producción audiovisual realizados por Yavi Media Studio en Barranquilla.',
+    'seo.blog.title': 'Blog & Insights Creativos sobre Diseño y Tecnología – YAVI MEDIA STUDIO',
+    'seo.blog.description': 'Artículos breves del estudio sobre tendencias de branding, diseño editorial, interfaces rápidas y tecnología creativa aplicada a marcas.',
     'seo.about.title': 'Nosotros – Estudio Creativo de Javier Escobar en Barranquilla | YAVI',
     'seo.about.description': 'Conoce a Yavi Media Studio, estudio creativo independiente fundado por Javier Escobar. Criterio visual, atención directa y red colaborativa ágil.',
     'seo.process.title': 'Cómo Trabajamos – Metodología en 7 Pasos y Condiciones | YAVI',
@@ -43,6 +45,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Inicio',
     'nav.services': 'Servicios',
     'nav.portfolio': 'Portafolio',
+    'nav.blog': 'Blog',
     'nav.about': 'Nosotros',
     'nav.process': 'Cómo trabajamos',
     'nav.contact': 'Contacto',
@@ -264,6 +267,8 @@ const translations: Record<Language, Record<string, string>> = {
     'seo.services.description': 'Official launch rates in Colombian Pesos (COP): graphic pieces, monthly social media plans, essential branding, Lovable web pages, and video production.',
     'seo.portfolio.title': 'Project Portfolio & Case Studies – YAVI MEDIA STUDIO',
     'seo.portfolio.description': 'Curated projects in brand identity, Lovable web platforms, editorial layout, and audiovisual production crafted by Yavi Media Studio in Barranquilla.',
+    'seo.blog.title': 'Blog & Creative Insights on Design & Technology – YAVI MEDIA STUDIO',
+    'seo.blog.description': 'Concise studio articles on branding trends, editorial craft, fast digital interfaces, and creative technology.',
     'seo.about.title': 'About Us – Independent Creative Practice by Javier Escobar | YAVI',
     'seo.about.description': 'Discover Yavi Media Studio, an independent creative practice founded by Javier Escobar. Visual discernment, bespoke attention, and agile network.',
     'seo.process.title': 'How We Work – 7-Step Creative Methodology & Terms | YAVI',
@@ -281,6 +286,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Home',
     'nav.services': 'Services',
     'nav.portfolio': 'Portfolio',
+    'nav.blog': 'Blog',
     'nav.about': 'About Us',
     'nav.process': 'How We Work',
     'nav.contact': 'Contact',
@@ -499,7 +505,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [currentPage, setCurrentPageState] = useState<PageId>(() => {
     const hash = window.location.hash.replace('#', '') as PageId;
     const validPages: PageId[] = [
-      'home', 'services', 'portfolio', 'about', 'process', 'contact', 'faq', 'privacy', 'terms'
+      'home', 'services', 'portfolio', 'blog', 'about', 'process', 'contact', 'faq', 'privacy', 'terms'
     ];
     return validPages.includes(hash) ? hash : 'home';
   });
@@ -520,7 +526,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PageId;
       const validPages: PageId[] = [
-        'home', 'services', 'portfolio', 'about', 'process', 'contact', 'faq', 'privacy', 'terms'
+        'home', 'services', 'portfolio', 'blog', 'about', 'process', 'contact', 'faq', 'privacy', 'terms'
       ];
       if (validPages.includes(hash)) {
         setCurrentPageState(hash);

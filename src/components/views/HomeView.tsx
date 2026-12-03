@@ -11,7 +11,9 @@ import { SpotlightCard } from '../common/SpotlightCard';
 import { YaviLogo3DScene, LogoMaterialMode } from '../three/YaviLogo3DScene';
 import { HeroPortfolioStage } from '../home/HeroPortfolioStage';
 import { ClientLogoCarousel } from '../home/ClientLogoCarousel';
-import { RelevantStatsSection } from '../home/RelevantStatsSection';
+import { StudioStatsSection } from '../common/StudioStatsSection';
+import { CreativeInsightsSection } from '../home/CreativeInsightsSection';
+import { PageSectionNav } from '../home/PageSectionNav';
 import {
   PortfolioCategoryFilter,
   PortfolioEmptyCategoryCard,
@@ -37,17 +39,6 @@ import {
 } from 'lucide-react';
 
 const SPECTRUM_ACCENTS = ['#00D2FF', '#FFB800', '#FF3D68', '#8B5CF6'];
-
-const HERO_QUICK_SERVICES: {
-  serviceId: string;
-  shortLabel: { es: string; en: string };
-}[] = [
-  { serviceId: 'brand-essential', shortLabel: { es: 'Identidad Visual', en: 'Brand Identity' } },
-  { serviceId: 'graphic-commercial', shortLabel: { es: 'Diseño & Menús', en: 'Design & Menus' } },
-  { serviceId: 'social-basic', shortLabel: { es: 'Redes Sociales', en: 'Social Media' } },
-  { serviceId: 'web-landing-basic', shortLabel: { es: 'Diseño Web', en: 'Web Design' } },
-  { serviceId: 'av-video-record-and-edit', shortLabel: { es: 'Video Reels', en: 'Short Video' } },
-];
 
 const HERO_PROJECT_IDS = [
   'buffalo-grill-menu-digital-2025',
@@ -105,7 +96,6 @@ export const HomeView: React.FC = () => {
 
   const [activeModalProject, setActiveModalProject] = useState<PortfolioItem | null>(null);
   const [logoMaterial, setLogoMaterial] = useState<LogoMaterialMode>('chrome');
-  const [selectedQuickServiceId, setSelectedQuickServiceId] = useState<string>('brand-essential');
   const [activePortfolioCategory, setActivePortfolioCategory] = useState<PortfolioCategory>('all');
 
   const getMaterialIcon = (id: LogoMaterialMode) => {
@@ -124,9 +114,6 @@ export const HomeView: React.FC = () => {
         return <Zap className="w-3.5 h-3.5 shrink-0" />;
     }
   };
-
-  const selectedQuickService =
-    SERVICES_DATA.find((s) => s.id === selectedQuickServiceId) ?? SERVICES_DATA[0];
 
   const heroShowcaseProjects = HERO_PROJECT_IDS.map((id) =>
     PORTFOLIO_DATA.find((item) => item.id === id)
@@ -181,17 +168,6 @@ export const HomeView: React.FC = () => {
     window.open(buildWhatsAppHref(customMsg), '_blank', 'noopener,noreferrer');
   };
 
-  const quickServiceWhatsAppHref = buildWhatsAppHref(
-    language === 'es'
-      ? `Hola Javier / Yavi Media Studio, quiero cotizar "${selectedQuickService.name.es}" (tarifa base ${selectedQuickService.formattedPrice.es}). ¿Me compartes disponibilidad y próximos pasos?`
-      : `Hello Javier / Yavi Media Studio, I would like to request a quote for "${selectedQuickService.name.en}" (starting at ${selectedQuickService.formattedPrice.en}). Could you share availability and next steps?`
-  );
-
-  const handleQuoteSelectedService = () => {
-    sessionStorage.setItem('yavi_quote_ref', selectedQuickService.name[language]);
-    setCurrentPage('contact');
-  };
-
   const handleQuoteSimilarProject = (project: PortfolioItem) => {
     sessionStorage.setItem(
       'yavi_quote_ref',
@@ -205,7 +181,10 @@ export const HomeView: React.FC = () => {
   return (
     <div className="w-full text-[#F5F5F3] bg-[#050507]">
       {/* 1. DYNAMIC VISUAL & LEAD CONVERSION SPLIT HERO */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#050507]">
+      <section
+        id="inicio"
+        className="relative overflow-hidden border-b border-white/[0.08] bg-[#050507] scroll-mt-24 lg:scroll-mt-32"
+      >
         {/* Architectural hairline grid */}
         <div className="grid-lines absolute inset-0 pointer-events-none opacity-60" aria-hidden="true" />
         {/* Restrained Yavi spectrum ambient glow */}
@@ -221,12 +200,12 @@ export const HomeView: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative pt-10 pb-10 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
           {/* 2-Column Split-Screen Stage (items-stretch for balanced desktop rhythm) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* LEFT COLUMN: Value Proposition + Instant Service-to-Quote Funnel */}
+            {/* LEFT COLUMN: Value Proposition + Direct Conversion CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 flex flex-col justify-between"
+              className="lg:col-span-6 flex flex-col justify-center"
             >
               <div>
                 {/* Clean Unboxed Kicker */}
@@ -264,79 +243,13 @@ export const HomeView: React.FC = () => {
                     ? 'Creamos identidades visuales, menús digitales, empaques, campañas y sitios web listos para vender, con tarifas claras en COP y atención directa.'
                     : 'We craft visual identities, digital menus, packaging, ad campaigns, and websites built to sell—with transparent COP rates and direct studio direction.'}
                 </p>
-
-                {/* Interactive Quick-Quote Service Selector (Real SERVICES_DATA pricing) */}
-                <div className="mt-7 p-4 sm:p-5 rounded-2xl bg-[#0B0B10] border border-white/[0.09]">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-medium text-white/75">
-                      {language === 'es'
-                        ? '¿Qué proyecto necesitas cotizar hoy?'
-                        : 'What project are you looking to quote today?'}
-                    </span>
-                    <span className="text-[11px] font-mono text-white/45 tabular-nums">
-                      {language === 'es' ? 'Tarifas 2026' : '2026 Rates'}
-                    </span>
-                  </div>
-
-                  {/* Interactive Segmented Discipline Buttons */}
-                  <div
-                    className="flex flex-wrap gap-1.5"
-                    role="tablist"
-                    aria-label={language === 'es' ? 'Especialidades cotizables' : 'Quotable services'}
-                  >
-                    {HERO_QUICK_SERVICES.map((item) => {
-                      const isActive = item.serviceId === selectedQuickService.id;
-                      return (
-                        <button
-                          key={item.serviceId}
-                          type="button"
-                          role="tab"
-                          aria-selected={isActive}
-                          onClick={() => setSelectedQuickServiceId(item.serviceId)}
-                          className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                            isActive
-                              ? 'bg-[#F5F5F3] text-[#050507]'
-                              : 'bg-white/[0.04] text-white/70 hover:text-white hover:bg-white/[0.09]'
-                          }`}
-                        >
-                          {item.shortLabel[language]}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Live Dynamic Price & Scope Readout */}
-                  <div className="mt-4 pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#F5F5F3] truncate">
-                        {selectedQuickService.name[language]}
-                      </p>
-                      <p className="text-xs text-white/60 mt-0.5 line-clamp-2 leading-relaxed">
-                        {selectedQuickService.shortDescription[language]}
-                      </p>
-                    </div>
-                    <div className="sm:text-right shrink-0">
-                      <p className="text-[11px] font-mono text-white/45">
-                        {language === 'es' ? 'Inversión desde' : 'Starting at'}
-                      </p>
-                      <p className="font-mono text-lg sm:text-xl font-bold text-[#00D2FF] tabular-nums whitespace-nowrap">
-                        {selectedQuickService.formattedPrice[language]}
-                      </p>
-                      {selectedQuickService.unit && (
-                        <p className="text-[11px] text-white/45">
-                          {selectedQuickService.unit[language]}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* Primary Conversion Action Block */}
-              <div className="mt-6">
+              <div className="mt-8">
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href={quickServiceWhatsAppHref}
+                    href={buildWhatsAppHref()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] bg-[#25D366] text-[#050507] hover:bg-[#20bd5a] transition-colors cursor-pointer whitespace-nowrap shrink-0"
@@ -349,7 +262,7 @@ export const HomeView: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={handleQuoteSelectedService}
+                    onClick={() => setCurrentPage('contact')}
                     className="btn-ghost py-3.5 px-5 text-xs group"
                   >
                     <Calculator className="w-3.5 h-3.5 text-white/70" />
@@ -360,7 +273,7 @@ export const HomeView: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55">
                   <button
                     type="button"
                     onClick={() => setCurrentPage('portfolio')}
@@ -425,11 +338,16 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
+      {/* 1A. IN-PAGE SECTION NAVIGATION MENU */}
+      <PageSectionNav language={language} />
+
       {/* 1B. PAST CLIENTS & PARTNERS LOGO CAROUSEL (GRAYSCALE-TO-COLOR HOVER) */}
-      <ClientLogoCarousel
-        language={language}
-        onOpenProject={(project) => setActiveModalProject(project)}
-      />
+      <div id="clientes" className="scroll-mt-24 lg:scroll-mt-32">
+        <ClientLogoCarousel
+          language={language}
+          onOpenProject={(project) => setActiveModalProject(project)}
+        />
+      </div>
 
       {/* 2. FULL-BLEED KINETIC TYPOGRAPHY MARQUEE */}
       <section
@@ -452,11 +370,16 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. RELEVANT STUDIO STATS & ANIMATED COUNTERS */}
-      <RelevantStatsSection language={language} />
+      {/* 3. STUDIO STATS & VIEWPORT-TRIGGERED ANIMATED COUNTERS */}
+      <div id="estadisticas" className="scroll-mt-24 lg:scroll-mt-32">
+        <StudioStatsSection language={language} surface="elevated" headingId="home-studio-stats" />
+      </div>
 
       {/* 4. ASYMMETRIC EDITORIAL PORTFOLIO SHOWCASE */}
-      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative">
+      <section
+        id="portafolio"
+        className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative scroll-mt-24 lg:scroll-mt-32"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
@@ -637,7 +560,10 @@ export const HomeView: React.FC = () => {
       </section>
 
       {/* 4. STUDIO MANIFESTO & DIFFERENTIAL PILLARS */}
-      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#07070B] relative">
+      <section
+        id="estudio"
+        className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#07070B] relative scroll-mt-24 lg:scroll-mt-32"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5">
@@ -692,7 +618,10 @@ export const HomeView: React.FC = () => {
       </section>
 
       {/* 5. EDITORIAL NUMBERED SERVICES INDEX */}
-      <section className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative">
+      <section
+        id="servicios"
+        className="py-24 lg:py-32 border-b border-white/[0.08] bg-[#050507] relative scroll-mt-24 lg:scroll-mt-32"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
@@ -789,10 +718,15 @@ export const HomeView: React.FC = () => {
       </section>
 
       {/* 6. DESCARGAR BROCHURE DE SERVICIOS (PRESERVED WITH 19-PAGE VIEWER) */}
-      <BrochureSection variant="section" />
+      <div id="brochure" className="scroll-mt-24 lg:scroll-mt-32">
+        <BrochureSection variant="section" />
+      </div>
 
       {/* 7. STUDIO WORKFLOW STRIP */}
-      <section className="py-24 lg:py-28 border-b border-white/[0.08] bg-[#07070B]">
+      <section
+        id="proceso"
+        className="py-24 lg:py-28 border-b border-white/[0.08] bg-[#07070B] scroll-mt-24 lg:scroll-mt-32"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
@@ -907,11 +841,27 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
+      {/* 7B. CREATIVE INSIGHTS (DESIGN & TECHNOLOGY TRENDS) */}
+      <div id="insights" className="scroll-mt-24 lg:scroll-mt-32">
+        <CreativeInsightsSection
+          language={language}
+          onOpenArticleInBlog={(articleId) => {
+            if (articleId) {
+              sessionStorage.setItem('yavi_blog_article_id', articleId);
+            } else {
+              sessionStorage.removeItem('yavi_blog_article_id');
+            }
+            setCurrentPage('blog');
+          }}
+        />
+      </div>
+
       {/* 8. MONUMENTAL CALL TO ACTION */}
       <section
+        id="contacto"
         className={`py-24 lg:py-32 ${
           SHOW_3D_LOGO_LAB ? 'border-b border-white/[0.08]' : ''
-        } bg-[#050507] relative overflow-hidden`}
+        } bg-[#07070B] relative overflow-hidden scroll-mt-24 lg:scroll-mt-32`}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="w-20 h-[2px] yavi-spectrum-line mx-auto mb-6" aria-hidden="true" />
